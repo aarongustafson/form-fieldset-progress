@@ -26,24 +26,28 @@
 						},
 						{
 							"name": "review-label",
+							"fieldName": "reviewLabel",
 							"type": { "text": "string" },
 							"default": "\"Review\"",
-							"description": "Nonempty literal generated review legend. An authored review uses its own legend. Changing review configuration restarts setup."
+							"description": "Nonempty literal generated review legend. An authored review uses its own legend. Instance > shared JSON > default. Label changes update in place; only structural review configuration restarts setup."
 						},
 						{
 							"name": "review-empty-label",
+							"fieldName": "reviewEmptyLabel",
 							"type": { "text": "string" },
 							"default": "\"Not provided\"",
 							"description": "Nonempty plain text for empty review values and unselected choice groups."
 						},
 						{
 							"name": "review-checked-label",
+							"fieldName": "reviewCheckedLabel",
 							"type": { "text": "string" },
 							"default": "\"Selected\"",
 							"description": "Nonempty plain text for checked standalone checkboxes in review."
 						},
 						{
 							"name": "review-unchecked-label",
+							"fieldName": "reviewUncheckedLabel",
 							"type": { "text": "string" },
 							"default": "\"Not selected\"",
 							"description": "Nonempty plain text for unchecked standalone checkboxes in review."
@@ -120,6 +124,38 @@
 					"members": [
 						{
 							"kind": "field",
+							"name": "reviewLabel",
+							"attribute": "review-label",
+							"reflects": true,
+							"type": { "text": "string | null" },
+							"description": "Authored generated review title, null when absent. Nullish assignment removes the override. Instance > shared JSON > default. Valid edits update wording in place, preserving authored legends, review nodes, focus and answers; invalid edits emit error and retain working labels."
+						},
+						{
+							"kind": "field",
+							"name": "reviewEmptyLabel",
+							"attribute": "review-empty-label",
+							"reflects": true,
+							"type": { "text": "string | null" },
+							"description": "Authored literal empty-answer wording, null when absent. Nullish assignment removes the override. Instance > shared JSON > default. Edits update generated wording, not field values or captured answers; invalid edits emit error and retain working labels."
+						},
+						{
+							"kind": "field",
+							"name": "reviewCheckedLabel",
+							"attribute": "review-checked-label",
+							"reflects": true,
+							"type": { "text": "string | null" },
+							"description": "Authored literal checked standalone-checkbox wording, null when absent. Nullish assignment removes the override. Instance > shared JSON > default. Edits update captured review wording without rereading checked state; invalid edits emit error and retain working labels."
+						},
+						{
+							"kind": "field",
+							"name": "reviewUncheckedLabel",
+							"attribute": "review-unchecked-label",
+							"reflects": true,
+							"type": { "text": "string | null" },
+							"description": "Authored literal unchecked standalone-checkbox wording, null when absent. Nullish assignment removes the override. Instance > shared JSON > default. Edits update captured review wording without rereading checked state; invalid edits emit error and retain working labels."
+						},
+						{
+							"kind": "field",
 							"name": "previousLabel",
 							"attribute": "previous-label",
 							"reflects": true,
@@ -169,7 +205,7 @@
 						{
 							"kind": "method",
 							"name": "refreshLabels",
-							"description": "Reread navigation/progress labels from instance attributes and one inline data-form-fieldset-progress-config JSON script in ownerDocument. Validate before committing. Preserve step, controls, review nodes, focus and field values; emit no ready/change/beforechange. Invalid updates emit error and retain the working UI; initial setup failure restores native markup. Does not refresh review wording or rescan the form.",
+							"description": "Reread navigation/progress and review labels from instance attributes and one inline data-form-fieldset-progress-config JSON script in ownerDocument. Validate before committing. Update the generated review title and captured empty/checked/unchecked wording, not authored legends or answers. Preserve step, controls, review nodes, focus and field values; emit no ready/change/beforechange. Invalid updates emit error and retain the working UI; initial setup failure restores native markup. Does not rescan the form.",
 							"return": {
 								"type": { "text": "boolean" },
 								"description": "False when disconnected, not ready, or invalid; true on success."

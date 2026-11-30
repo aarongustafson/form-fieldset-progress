@@ -144,7 +144,7 @@ Translate the authored legends, fields, and submit labels too. See the
 The component does not translate the browser’s validation messages.
 Navigation/progress label-attribute changes update in place.
 
-### Share navigation labels across forms
+### Share labels across forms
 
 Put one inline configuration script in the document to supply defaults for
 every instance:
@@ -154,7 +154,11 @@ every instance:
   {
     "previous-label": "Retour",
     "next-label": "Continuer vers {legend}",
-    "progress-label": "{current} sur {total} : {legend}"
+    "progress-label": "{current} sur {total} : {legend}",
+    "review-label": "Vérification",
+    "review-empty-label": "Non renseigné",
+    "review-checked-label": "Oui",
+    "review-unchecked-label": "Non"
   }
 </script>
 ```
@@ -168,13 +172,15 @@ override, the visible text supplies its native name.
 
 The script must have an empty `data-form-fieldset-progress-config` marker,
 `type="application/json"`, and no `src`. Its JSON must be an object containing
-only the six navigation/progress attribute names above, with string values.
-Visible labels must be nonempty; an empty accessible-name string uses the
-visible label. Shared visible templates accept `{legend}`, `{current}`, and
+only the six navigation/progress attribute names above and the four
+[review labels](#add-a-review-screen), with string values.
+Visible labels and review strings must be nonempty; an empty accessible-name string uses the
+visible label. Shared navigation/progress visible templates accept `{legend}`, `{current}`, and
 `{total}`; shared accessible-name templates also accept `{label}`. Unknown
-keys or braced tokens are errors. Existing instance-template parsing is
+keys or unsupported navigation/progress tokens are errors. Review strings are
+literal text: braces are not substituted. Existing instance-template parsing is
 unchanged. No dictionaries, named scopes, or automatic translation from `lang`
-are provided. Review-screen strings are not part of this shared configuration.
+are provided.
 
 After editing or replacing the script, call `refreshLabels()` on each affected,
 ready instance:
@@ -184,9 +190,12 @@ const progress = document.querySelector('form-fieldset-progress');
 const updated = progress.refreshLabels();
 ```
 
-This rereads the six labels without changing the current step, rebuilding
+This rereads navigation/progress and review labels without changing the current step, rebuilding
 review, replacing controls, moving focus, changing field values, or emitting
-ready/navigation events. It does not rescan fields or refresh review wording.
+ready/navigation events. It updates the generated review title and the
+empty/checked/unchecked wording already displayed, not authored legends, field
+labels, answers, or selections. It does not rescan fields; reenter review to
+read changed answers.
 There is no document observer; validated script text is cached between reads.
 
 `refreshLabels()` returns `false` when disconnected or not ready. Invalid shared
@@ -356,21 +365,28 @@ controls, editable content, or links. The component makes it the final section,
 even if it appears earlier in the markup. Its first direct `<dl>` receives the
 summary, or a list is created. Other authored content stays in place.
 
-| Attribute                | Default / purpose                                                      |
-| ------------------------ | ---------------------------------------------------------------------- |
-| `review-panel`           | Boolean opt-in to a generated final review fieldset                    |
-| `review-ref`             | ID of an authored review fieldset; does not customize footer placement |
-| `review-label`           | `Review`; literal generated legend text                                |
-| `review-empty-label`     | `Not provided`; empty fields and unselected groups                     |
-| `review-checked-label`   | `Selected`; checked standalone checkbox                                |
-| `review-unchecked-label` | `Not selected`; unchecked standalone checkbox                          |
+| Attribute                | Property               | Default / purpose                                                      |
+| ------------------------ | ---------------------- | ---------------------------------------------------------------------- |
+| `review-panel`           | —                      | Boolean opt-in to a generated final review fieldset                    |
+| `review-ref`             | —                      | ID of an authored review fieldset; does not customize footer placement |
+| `review-label`           | `reviewLabel`          | `Review`; literal generated legend text                                |
+| `review-empty-label`     | `reviewEmptyLabel`     | `Not provided`; empty fields and unselected groups                     |
+| `review-checked-label`   | `reviewCheckedLabel`   | `Selected`; checked standalone checkbox                                |
+| `review-unchecked-label` | `reviewUncheckedLabel` | `Not selected`; unchecked standalone checkbox                          |
 
 All review messages must be nonempty plain text. Authored legends and field/choice
 labels provide the rest of the localization. For example,
 `review-label="Vérification" review-empty-label="Non renseigné"
 review-checked-label="Oui" review-unchecked-label="Non"`.
-Changing a review attribute restarts setup at the first section, retaining
-native field values. Reset returns to the first section; the next review entry
+The four label properties reflect authored attributes; getters return `null`
+when absent, and assigning `null` or `undefined` removes an override. They use
+the same instance > shared > default precedence as navigation labels.
+Changing review labels updates wording in place, preserving review nodes,
+focus, answers, and the active step. Invalid edits emit the error event and
+retain the last working wording; fix or remove the attribute to recover.
+Changing structural `review-panel` or `review-ref` configuration still restarts
+setup at the first section, retaining native field values.
+Reset returns to the first section; the next review entry
 shows the reset values.
 
 Without JavaScript, no generated review exists; an authored hidden review stays
@@ -384,17 +400,17 @@ See the [source](form-fieldset-progress.js),
 [TypeScript declarations](form-fieldset-progress.d.ts), and
 [custom-elements manifest](custom-elements.json) for the implementation and types.
 
-| Member            | Behavior                                                                                                                                    |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `state`           | Read-only: `idle`, `ready`, or `error`                                                                                                      |
-| `form`            | Read-only controlled form, or `null` when inactive                                                                                          |
-| `stepIndex`       | Read-only zero-based active index; `0` when inactive                                                                                        |
-| `stepCount`       | Read-only section count; `0` when inactive                                                                                                  |
-| `next()`          | Validate and advance; return whether navigation succeeded                                                                                   |
-| `previous()`      | Go back without validation; return whether navigation succeeded                                                                             |
-| `goTo(index)`     | Navigate to a zero-based index, validating sections crossed forward                                                                         |
-| `refresh()`       | Restore authored markup, re-read configuration, and restart at the first section; return setup success                                      |
-| `refreshLabels()` | Reread navigation/progress labels in place; return false when inactive or invalid. Invalid updates emit an error and retain the working UI. |
+| Member            | Behavior                                                                                                                                                                          |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `state`           | Read-only: `idle`, `ready`, or `error`                                                                                                                                            |
+| `form`            | Read-only controlled form, or `null` when inactive                                                                                                                                |
+| `stepIndex`       | Read-only zero-based active index; `0` when inactive                                                                                                                              |
+| `stepCount`       | Read-only section count; `0` when inactive                                                                                                                                        |
+| `next()`          | Validate and advance; return whether navigation succeeded                                                                                                                         |
+| `previous()`      | Go back without validation; return whether navigation succeeded                                                                                                                   |
+| `goTo(index)`     | Navigate to a zero-based index, validating sections crossed forward                                                                                                               |
+| `refresh()`       | Restore authored markup, re-read configuration, and restart at the first section; return setup success                                                                            |
+| `refreshLabels()` | Reread navigation/progress and review labels in place, without rereading answers; return false when inactive or invalid. Invalid updates emit an error and retain the working UI. |
 
 `next()` and `previous()` return `false` at their boundaries or before readiness.
 Validation failures and canceled navigation return `false`. `goTo()` throws

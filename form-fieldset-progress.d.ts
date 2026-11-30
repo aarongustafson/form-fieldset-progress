@@ -32,7 +32,15 @@ export declare class FormFieldsetProgressElement extends HTMLElement {
 	set nextAriaLabel(value: string | null | undefined);
 	get progressAriaLabel(): string | null;
 	set progressAriaLabel(value: string | null | undefined);
-	/** Update navigation/progress labels in place; false when inactive or invalid. Invalid updates emit error and retain working labels. */
+	get reviewLabel(): string | null;
+	set reviewLabel(value: string | null | undefined);
+	get reviewEmptyLabel(): string | null;
+	set reviewEmptyLabel(value: string | null | undefined);
+	get reviewCheckedLabel(): string | null;
+	set reviewCheckedLabel(value: string | null | undefined);
+	get reviewUncheckedLabel(): string | null;
+	set reviewUncheckedLabel(value: string | null | undefined);
+	/** Update navigation/progress and review wording in place without rereading answers; false when inactive or invalid. Invalid updates emit error and retain working labels. */
 	refreshLabels(): boolean;
 	/** Restore authored markup, re-read configuration, and start at the first step. */
 	refresh(): boolean;
