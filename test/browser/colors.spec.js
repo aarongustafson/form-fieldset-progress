@@ -379,7 +379,12 @@ test('forced colors retain automatic adjustment, native progress semantics, and 
 	);
 });
 
-for (const path of ['index.html', 'esm.html', 'no-script.html']) {
+for (const path of [
+	'index.html',
+	'esm.html',
+	'shared-labels.html',
+	'no-script.html',
+]) {
 	test(`${path}: demo buttons, fields, layout, and contrast remain usable`, async ({
 		page,
 	}) => {
@@ -406,10 +411,13 @@ for (const path of ['index.html', 'esm.html', 'no-script.html']) {
 				await expect
 					.poll(() =>
 						pair.evaluate((element) => {
-							const code = element
+							const host = element.querySelector(
+								':scope > tabbed-interface[data-demo-tabs]',
+							);
+							const code = host
 								.querySelector(':scope > micro-lighter')
 								.getBoundingClientRect();
-							const live = element
+							const live = host
 								.querySelector(':scope > .demo')
 								.getBoundingClientRect();
 							return innerWidth === 1280
