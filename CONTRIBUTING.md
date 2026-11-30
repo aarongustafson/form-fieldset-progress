@@ -52,6 +52,13 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 - Ensure all tests pass
 - Ensure code is properly formatted and linted
 
+CI runs on pull requests targeting any branch, so focused PRs can be stacked.
+Push builds still run only on `main`. GitHub-managed CodeQL uses separate
+[default-setup triggers](https://docs.github.com/en/code-security/concepts/code-scanning/setup-types):
+PR scans require a default or protected target branch and exclude forks.
+After merging a stack's base, retarget its child to `main` and wait for all
+required checks, including CodeQL. Missing checks do not count as passing.
+
 ## Development Setup
 
 Read the [demo editing guide](demo/README.md) before changing demo assets or tests.
