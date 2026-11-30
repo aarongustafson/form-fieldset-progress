@@ -198,6 +198,9 @@ labels, answers, or selections. It does not rescan fields; reenter review to
 read changed answers.
 There is no document observer; validated script text is cached between reads.
 
+See [two forms sharing labels](demo/shared-labels.html), including an instance
+override and a wording update that keeps the current answers.
+
 `refreshLabels()` returns `false` when disconnected or not ready. Invalid shared
 configuration returns `false`, emits `form-fieldset-progress:error`, and leaves
 the working labels and ready state intact. Fix it and call again. Invalid

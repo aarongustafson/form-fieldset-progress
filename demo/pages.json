@@ -1,5 +1,6 @@
 {
 	"index.html": "full",
 	"esm.html": "full",
+	"shared-labels.html": "full",
 	"no-script.html": "embedded"
 }

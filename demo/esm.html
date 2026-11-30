@@ -30,6 +30,36 @@
 				>
 				<a href="./index.html">All examples</a>
 			</nav>
+			<div
+				id="demo-tabs-controls"
+				class="demo-tabs-controls"
+				hidden
+				data-code-label="Code"
+				data-live-label="Live example"
+				data-on-label="On"
+				data-off-label="Off"
+			>
+				<button
+					type="button"
+					aria-pressed="false"
+					aria-label="Use tabs for examples"
+				>
+					Use tabs for examples
+					<span data-tabs-state aria-hidden="true">Off</span>
+				</button>
+				<p>
+					Your choice is saved for other component demos on this site
+					that support tabs.
+				</p>
+			</div>
+			<p
+				id="demo-tabs-status"
+				class="enhancement-status"
+				role="status"
+				hidden
+				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
+				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
+			></p>
 		</header>
 		<main id="main" tabindex="-1">
 			<p
@@ -54,16 +84,18 @@
 					without sending data when JavaScript is available.
 				</p>
 				<div class="code-demo-pair">
-					<micro-lighter
-						class="code-panel"
-						language="html"
-						controls="copy"
-						data-label="HTML and JavaScript"
-					>
-						<pre
-							aria-label="Load the component from esm.sh code 1"
-							tabindex="0"
-						><code><mark>&lt;form-fieldset-progress&gt;</mark>
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
+						<micro-lighter
+							class="code-panel"
+							language="html"
+							controls="copy"
+							data-label="HTML and JavaScript"
+						>
+							<pre
+								aria-label="Load the component from esm.sh code 1"
+								tabindex="0"
+							><code><mark>&lt;form-fieldset-progress&gt;</mark>
   &lt;form action="./esm.html" method="get"&gt;
     &lt;fieldset&gt;
       &lt;legend&gt;Contact details&lt;/legend&gt;
@@ -90,35 +122,40 @@
   );
 }</mark>
 &lt;/script&gt;</code></pre>
-					</micro-lighter>
-					<div class="demo" data-demo-label="Live example">
-						<form-fieldset-progress>
-							<form action="./esm.html" method="get">
-								<fieldset>
-									<legend>Contact details</legend>
-									<label>
-										Your name
-										<input
-											name="name"
-											autocomplete="name"
-											required
-										/>
-									</label>
-								</fieldset>
-								<fieldset>
-									<legend>Delivery notes</legend>
-									<label>
-										Notes
-										<textarea name="notes"></textarea>
-									</label>
-								</fieldset>
-								<button type="submit">Send application</button>
-								<p role="status" hidden>
-									Example submitted. No form data was sent.
-								</p>
-							</form>
-						</form-fieldset-progress>
-					</div>
+						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div class="demo" data-demo-label="Live example">
+							<form-fieldset-progress>
+								<form action="./esm.html" method="get">
+									<fieldset>
+										<legend>Contact details</legend>
+										<label>
+											Your name
+											<input
+												name="name"
+												autocomplete="name"
+												required
+											/>
+										</label>
+									</fieldset>
+									<fieldset>
+										<legend>Delivery notes</legend>
+										<label>
+											Notes
+											<textarea name="notes"></textarea>
+										</label>
+									</fieldset>
+									<button type="submit">
+										Send application
+									</button>
+									<p role="status" hidden>
+										Example submitted. No form data was
+										sent.
+									</p>
+								</form>
+							</form-fieldset-progress>
+						</div>
+					</tabbed-interface>
 				</div>
 			</section>
 		</main>
@@ -126,6 +163,11 @@
 			<p>
 				Made with ❤️ by
 				<a href="https://github.com/aarongustafson">Aaron Gustafson</a>.
+				View the source on
+				<a
+					href="https://github.com/aarongustafson/form-fieldset-progress"
+					>GitHub</a
+				>.
 			</p>
 		</footer>
 		<script type="module">

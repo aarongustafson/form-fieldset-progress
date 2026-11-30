@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Shared form-fieldset-progress labels</title>
+		<link rel="stylesheet" href="./demo-shell.css" />
+		<link rel="stylesheet" href="../form-fieldset-progress.css" />
+		<link rel="stylesheet" href="./styles.css" />
+		<script type="module" src="./shared-labels.js"></script>
+	</head>
+	<body data-demo-page="full" data-syntax-theme="github">
+		<a class="skip-link" href="#main">Skip to examples</a>
+		<header>
+			<p class="eyebrow">Web component / Shared labels</p>
+			<h1>&lt;form-fieldset-progress&gt;</h1>
+			<p class="lede">
+				Give several forms the same navigation and review wording. See
+				the
+				<a
+					href="https://github.com/aarongustafson/form-fieldset-progress#readme"
+					>README</a
+				>
+				for installation and the full API.
+			</p>
+			<nav aria-label="Component resources">
+				<a href="./index.html#labels">Individual label examples</a>
+				<a href="./esm.html">esm.sh example</a>
+			</nav>
+			<div
+				id="demo-tabs-controls"
+				class="demo-tabs-controls"
+				hidden
+				data-code-label="Code"
+				data-live-label="Live example"
+				data-on-label="On"
+				data-off-label="Off"
+			>
+				<button
+					type="button"
+					aria-pressed="false"
+					aria-label="Use tabs for examples"
+				>
+					Use tabs for examples
+					<span data-tabs-state aria-hidden="true">Off</span>
+				</button>
+				<p>
+					Your choice is saved for other component demos on this site
+					that support tabs.
+				</p>
+			</div>
+			<p
+				id="demo-tabs-status"
+				class="enhancement-status"
+				role="status"
+				hidden
+				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
+				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
+			></p>
+		</header>
+		<main id="main" tabindex="-1">
+			<p
+				id="microlighter-status"
+				class="enhancement-status"
+				role="status"
+				hidden
+				data-loading-message="Loading optional code highlighting and Copy controls."
+				data-failure-message="MicroLighter could not load. Code remains readable and selectable; the component loads independently."
+				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
+			></p>
+			<section class="demo-section" id="shared-defaults">
+				<h2>Set the page’s wording once</h2>
+				<p>
+					One inline JSON script supplies defaults for both forms on
+					this page. These labels use an application’s vocabulary; the
+					same configuration can hold translations. Translate your
+					authored legends and fields too. For a single form,
+					<a href="./index.html#labels">start with label attributes</a
+					>.
+				</p>
+				<p>
+					Enter a name, continue to Preferences, then review your
+					answers. Empty notes and the two checkboxes show the shared
+					review wording. Without JavaScript, all input sections and
+					Submit remain available; no review or navigation is
+					generated.
+				</p>
+				<div class="code-demo-pair">
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
+						<micro-lighter
+							class="code-panel"
+							language="html"
+							controls="copy"
+							data-label="HTML"
+						>
+							<pre
+								tabindex="0"
+								aria-label="Shared label defaults code"
+							><code><mark>&lt;script type="application/json" data-form-fieldset-progress-config&gt;
+{
+  "previous-label": "Back to {legend}",
+  "next-label": "Continue to {legend}",
+  "review-label": "Check your application",
+  "review-empty-label": "Not answered",
+  "review-checked-label": "Yes",
+  "review-unchecked-label": "No"
+}
+&lt;/script&gt;
+
+&lt;form-fieldset-progress review-panel&gt;</mark>
+  &lt;form&gt;
+    &lt;fieldset&gt;&lt;legend&gt;Contact&lt;/legend&gt;
+      &lt;label&gt;Name &lt;input name="name" required /&gt;&lt;/label&gt;
+    &lt;/fieldset&gt;
+    &lt;fieldset&gt;&lt;legend&gt;Preferences&lt;/legend&gt;
+      &lt;label&gt;Notes &lt;textarea name="notes"&gt;&lt;/textarea&gt;&lt;/label&gt;
+      &lt;label&gt;&lt;input name="updates" type="checkbox" checked /&gt; Email updates&lt;/label&gt;
+      &lt;label&gt;&lt;input name="post" type="checkbox" /&gt; Postal updates&lt;/label&gt;
+    &lt;/fieldset&gt;
+    &lt;button type="submit"&gt;Send application&lt;/button&gt;
+  &lt;/form&gt;
+<mark>&lt;/form-fieldset-progress&gt;</mark></code></pre>
+						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div class="demo" data-demo-label="Live example">
+							<script
+								type="application/json"
+								data-form-fieldset-progress-config
+							>
+								{
+									"previous-label": "Back to {legend}",
+									"next-label": "Continue to {legend}",
+									"review-label": "Check your application",
+									"review-empty-label": "Not answered",
+									"review-checked-label": "Yes",
+									"review-unchecked-label": "No"
+								}
+							</script>
+							<form-fieldset-progress
+								id="shared-application"
+								review-panel
+							>
+								<form
+									action="./shared-labels.html"
+									method="get"
+								>
+									<fieldset>
+										<legend>Contact</legend>
+										<label
+											>Name
+											<input
+												name="name"
+												autocomplete="name"
+												required
+										/></label>
+									</fieldset>
+									<fieldset>
+										<legend>Preferences</legend>
+										<label
+											>Notes
+											<textarea name="notes"></textarea>
+										</label>
+										<label
+											><input
+												name="updates"
+												type="checkbox"
+												checked
+											/>
+											Email updates</label
+										>
+										<label
+											><input
+												name="post"
+												type="checkbox"
+											/>
+											Postal updates</label
+										>
+									</fieldset>
+									<button type="submit">
+										Send application
+									</button>
+									<p
+										role="status"
+										data-result
+										data-success="Application checked. No form data was sent."
+									></p>
+								</form>
+							</form-fieldset-progress>
+						</div>
+					</tabbed-interface>
+				</div>
+			</section>
+			<section class="demo-section" id="instance-override">
+				<h2>Change one form’s button</h2>
+				<p>
+					This delivery form inherits the page’s defaults but
+					overrides
+					<code>next-label</code>. Its button keeps this wording when
+					the shared labels change.
+				</p>
+				<div class="code-demo-pair">
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
+						<micro-lighter
+							class="code-panel"
+							language="html"
+							controls="copy"
+							data-label="HTML"
+						>
+							<pre
+								tabindex="0"
+								aria-label="Instance label override code"
+							><code><mark>&lt;form-fieldset-progress review-panel
+  next-label="Next delivery step"&gt;</mark>
+  &lt;form&gt;
+    &lt;fieldset&gt;&lt;legend&gt;Delivery address&lt;/legend&gt;
+      &lt;label&gt;City &lt;input name="city" /&gt;&lt;/label&gt;
+    &lt;/fieldset&gt;
+    &lt;fieldset&gt;&lt;legend&gt;Delivery notes&lt;/legend&gt;
+      &lt;label&gt;Notes &lt;textarea name="notes"&gt;&lt;/textarea&gt;&lt;/label&gt;
+    &lt;/fieldset&gt;
+    &lt;button type="submit"&gt;Save delivery details&lt;/button&gt;
+  &lt;/form&gt;
+<mark>&lt;/form-fieldset-progress&gt;</mark></code></pre>
+						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div class="demo" data-demo-label="Live example">
+							<form-fieldset-progress
+								id="shared-delivery"
+								review-panel
+								next-label="Next delivery step"
+							>
+								<form
+									action="./shared-labels.html"
+									method="get"
+								>
+									<fieldset>
+										<legend>Delivery address</legend>
+										<label
+											>City
+											<input
+												name="city"
+												autocomplete="address-level2"
+										/></label>
+									</fieldset>
+									<fieldset>
+										<legend>Delivery notes</legend>
+										<label
+											>Notes
+											<textarea name="notes"></textarea>
+										</label>
+									</fieldset>
+									<button type="submit">
+										Save delivery details
+									</button>
+									<p
+										role="status"
+										data-result
+										data-success="Delivery details checked. No form data was sent."
+									></p>
+								</form>
+							</form-fieldset-progress>
+						</div>
+					</tabbed-interface>
+				</div>
+			</section>
+			<section class="demo-section" id="refresh-wording">
+				<h2>Update wording without starting over</h2>
+				<p>
+					While either form is on review, choose Use shorter wording.
+					The generated title and empty-answer message change in
+					place. The active section and captured answers stay put;
+					Back still lets you edit them. This demo intercepts
+					submissions without sending data when JavaScript is
+					available.
+				</p>
+				<p>
+					Editing JSON alone doesn’t update existing forms. Call
+					<code>refreshLabels()</code> on each ready instance. If
+					configuration is invalid, it returns <code>false</code> and
+					emits an error without changing the working UI. Correct the
+					JSON and call it again. See the
+					<a
+						href="https://github.com/aarongustafson/form-fieldset-progress#share-labels-across-forms"
+						>shared-label reference</a
+					>
+					for validation and recovery details.
+				</p>
+				<div class="code-demo-pair">
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
+						<micro-lighter
+							class="code-panel"
+							language="javascript"
+							controls="copy"
+							data-label="JavaScript"
+						>
+							<pre
+								tabindex="0"
+								aria-label="Refresh shared wording code"
+							><code><mark>const script = document.querySelector(
+  '[data-form-fieldset-progress-config]',
+);
+const labels = JSON.parse(script.textContent);
+labels['review-label'] = 'Your answers';
+labels['review-empty-label'] = 'No answer';
+script.textContent = JSON.stringify(labels);
+const updated = Array.from(
+  document.querySelectorAll('form-fieldset-progress'),
+  (element) =&gt; element.refreshLabels(),
+).every(Boolean);</mark></code></pre>
+						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div class="demo" data-demo-label="Live example">
+							<div id="label-refresh-controls" hidden>
+								<button type="button" id="shorter-labels">
+									Use shorter wording
+								</button>
+							</div>
+							<p
+								id="label-refresh-result"
+								role="status"
+								data-success="Labels updated. Your current sections and answers are unchanged."
+								data-failure="Labels could not update. The existing form remains available; correct the shared configuration and try again."
+							></p>
+							<noscript
+								>Label updates need JavaScript. Both native
+								forms remain available above.</noscript
+							>
+						</div>
+					</tabbed-interface>
+				</div>
+			</section>
+		</main>
+		<footer>
+			<p>
+				Made with ❤️ by
+				<a href="https://github.com/aarongustafson">Aaron Gustafson</a>.
+				View the source on
+				<a
+					href="https://github.com/aarongustafson/form-fieldset-progress"
+					>GitHub</a
+				>.
+			</p>
+		</footer>
+		<script type="module" src="./code-examples.js"></script>
+	</body>
+</html>
