@@ -48,18 +48,26 @@ test('the versioned CDN demo validates, navigates, submits, and reflows', async 
 		const layout = await page
 			.locator('.code-demo-pair')
 			.evaluate((pair) => {
-				const [code, demo] = pair.children;
+				const code = pair
+					.querySelector(':scope > tabbed-interface > micro-lighter')
+					.getBoundingClientRect();
+				const demo = pair
+					.querySelector(':scope > tabbed-interface > .demo')
+					.getBoundingClientRect();
 				return {
-					codeTop: code.getBoundingClientRect().top,
-					demoTop: demo.getBoundingClientRect().top,
+					codeRight: code.right,
+					codeBottom: code.bottom,
+					demoLeft: demo.left,
+					demoTop: demo.top,
 					overflow:
 						document.documentElement.scrollWidth >
 						document.documentElement.clientWidth,
 				};
 			});
 		expect(layout.overflow).toBe(false);
-		if (width === 1280) expect(layout.codeTop).toBe(layout.demoTop);
-		else expect(layout.demoTop).toBeGreaterThan(layout.codeTop);
+		if (width === 1280)
+			expect(layout.codeRight).toBeLessThanOrEqual(layout.demoLeft);
+		else expect(layout.demoTop).toBeGreaterThanOrEqual(layout.codeBottom);
 	}
 });
 

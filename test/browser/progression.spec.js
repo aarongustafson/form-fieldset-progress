@@ -240,7 +240,12 @@ test('demos: authored icons, error recovery, single step, responsive layout, and
 		.locator('.code-demo-pair')
 		.first()
 		.evaluate((pair) => {
-			const [code, demo] = pair.children;
+			const code = pair.querySelector(
+				':scope > tabbed-interface > micro-lighter',
+			);
+			const demo = pair.querySelector(
+				':scope > tabbed-interface > .demo',
+			);
 			return (
 				code.getBoundingClientRect().right <
 				demo.getBoundingClientRect().left
@@ -257,7 +262,12 @@ test('demos: authored icons, error recovery, single step, responsive layout, and
 		.locator('.code-demo-pair')
 		.first()
 		.evaluate((pair) => {
-			const [code, demo] = pair.children;
+			const code = pair.querySelector(
+				':scope > tabbed-interface > micro-lighter',
+			);
+			const demo = pair.querySelector(
+				':scope > tabbed-interface > .demo',
+			);
 			return (
 				code.getBoundingClientRect().bottom <=
 				demo.getBoundingClientRect().top
