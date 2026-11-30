@@ -1,6 +1,22 @@
 import { test, expect } from '@playwright/test';
 import { serveDemo } from './demo-fixture.js';
 
+test('translated code blocks expose names in their own language', async ({
+	page,
+}) => {
+	await serveDemo(page);
+	await page.goto('http://code-demo.test/demo/index.html');
+	for (const [section, name] of [
+		['translated-controls', 'Code des commandes en français'],
+		['arabic-navigation', 'شيفرة التنقل من اليمين إلى اليسار'],
+	]) {
+		const code = page.locator(`#${section} pre`);
+		await code.focus();
+		await expect(code).toBeFocused();
+		await expect(code).toHaveAccessibleName(name);
+	}
+});
+
 test('switching demo tabs preserves the active form and its entered values', async ({
 	page,
 }) => {
