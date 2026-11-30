@@ -20,6 +20,20 @@ export declare class FormFieldsetProgressElement extends HTMLElement {
 	readonly stepIndex: number;
 	/** Includes the optional final review fieldset. */
 	readonly stepCount: number;
+	get previousLabel(): string | null;
+	set previousLabel(value: string | null | undefined);
+	get nextLabel(): string | null;
+	set nextLabel(value: string | null | undefined);
+	get progressLabel(): string | null;
+	set progressLabel(value: string | null | undefined);
+	get previousAriaLabel(): string | null;
+	set previousAriaLabel(value: string | null | undefined);
+	get nextAriaLabel(): string | null;
+	set nextAriaLabel(value: string | null | undefined);
+	get progressAriaLabel(): string | null;
+	set progressAriaLabel(value: string | null | undefined);
+	/** Update navigation/progress labels in place; false when inactive or invalid. Invalid updates emit error and retain working labels. */
+	refreshLabels(): boolean;
 	/** Restore authored markup, re-read configuration, and start at the first step. */
 	refresh(): boolean;
 	/** Validate and advance, focusing the first available field or the fieldset; return false when canceled. */

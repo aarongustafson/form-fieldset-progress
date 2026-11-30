@@ -70,36 +70,42 @@
 						},
 						{
 							"name": "previous-label",
+							"fieldName": "previousLabel",
 							"type": { "text": "string" },
 							"default": "\"Back\"",
 							"description": "Short visible Back label; supports destination-template tokens."
 						},
 						{
 							"name": "next-label",
+							"fieldName": "nextLabel",
 							"type": { "text": "string" },
 							"default": "\"Next\"",
 							"description": "Short visible Next label; supports destination-template tokens."
 						},
 						{
 							"name": "progress-label",
+							"fieldName": "progressLabel",
 							"type": { "text": "string" },
 							"default": "\"Step {current} of {total}: {legend}\"",
 							"description": "Visible current-step template. Supports {current}, {total}, and {legend}, using the active fieldset's legend."
 						},
 						{
 							"name": "previous-aria-label",
+							"fieldName": "previousAriaLabel",
 							"type": { "text": "string" },
 							"default": "\"{label} to {legend}\"",
 							"description": "Distinct Back accessible-name template; visible wording is retained. No aria-label is emitted when the name matches the visible text. Without an override, visible templates containing {legend} use native button naming."
 						},
 						{
 							"name": "next-aria-label",
+							"fieldName": "nextAriaLabel",
 							"type": { "text": "string" },
 							"default": "\"{label} to {legend}\"",
 							"description": "Distinct Next accessible-name template; visible wording is retained. No aria-label is emitted when the name matches the visible text. Without an override, visible templates containing {legend} use native button naming."
 						},
 						{
 							"name": "progress-aria-label",
+							"fieldName": "progressAriaLabel",
 							"type": { "text": "string" },
 							"default": "\"{label}\"",
 							"description": "Optional distinct progress accessible-name template. The default uses the visible label through native association or aria-labelledby, without duplicating its text in aria-label."
@@ -112,6 +118,63 @@
 						}
 					],
 					"members": [
+						{
+							"kind": "field",
+							"name": "previousLabel",
+							"attribute": "previous-label",
+							"reflects": true,
+							"type": { "text": "string | null" },
+							"description": "Authored visible Back template, null when absent. Nullish assignment removes the override; valid changes update in place. Instance override > shared page template > default."
+						},
+						{
+							"kind": "field",
+							"name": "nextLabel",
+							"attribute": "next-label",
+							"reflects": true,
+							"type": { "text": "string | null" },
+							"description": "Authored visible Next template, null when absent. Nullish assignment removes the override; valid changes update in place. Instance override > shared page template > default."
+						},
+						{
+							"kind": "field",
+							"name": "progressLabel",
+							"attribute": "progress-label",
+							"reflects": true,
+							"type": { "text": "string | null" },
+							"description": "Authored visible progress template, null when absent. Nullish assignment removes the override; valid changes update in place. Instance override > shared page template > default."
+						},
+						{
+							"kind": "field",
+							"name": "previousAriaLabel",
+							"attribute": "previous-aria-label",
+							"reflects": true,
+							"type": { "text": "string | null" },
+							"description": "Authored Back accessible-name template, null when absent. Empty means visible wording; nullish assignment removes the override. Valid changes update in place."
+						},
+						{
+							"kind": "field",
+							"name": "nextAriaLabel",
+							"attribute": "next-aria-label",
+							"reflects": true,
+							"type": { "text": "string | null" },
+							"description": "Authored Next accessible-name template, null when absent. Empty means visible wording; nullish assignment removes the override. Valid changes update in place."
+						},
+						{
+							"kind": "field",
+							"name": "progressAriaLabel",
+							"attribute": "progress-aria-label",
+							"reflects": true,
+							"type": { "text": "string | null" },
+							"description": "Authored progress accessible-name template, null when absent. Empty means visible wording; nullish assignment removes the override. Valid changes update in place."
+						},
+						{
+							"kind": "method",
+							"name": "refreshLabels",
+							"description": "Reread navigation/progress labels from instance attributes and one inline data-form-fieldset-progress-config JSON script in ownerDocument. Validate before committing. Preserve step, controls, review nodes, focus and field values; emit no ready/change/beforechange. Invalid updates emit error and retain the working UI; initial setup failure restores native markup. Does not refresh review wording or rescan the form.",
+							"return": {
+								"type": { "text": "boolean" },
+								"description": "False when disconnected, not ready, or invalid; true on success."
+							}
+						},
 						{
 							"kind": "field",
 							"name": "state",
@@ -198,7 +261,7 @@
 							"type": {
 								"text": "CustomEvent<FieldsetProgressErrorDetail>"
 							},
-							"description": "Bubbling setup failure event with detail.error; fallback markup is restored first."
+							"description": "Bubbling failure event with detail.error. Setup failures restore fallback markup first. refreshLabels failures instead preserve the ready state and working UI."
 						}
 					],
 					"cssProperties": [

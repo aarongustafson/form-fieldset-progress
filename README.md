@@ -105,14 +105,19 @@ Use label attributes without changing the generated markup:
 </form-fieldset-progress>
 ```
 
-| Attribute             | Default                               |
-| --------------------- | ------------------------------------- |
-| `previous-label`      | `Back`                                |
-| `next-label`          | `Next`                                |
-| `progress-label`      | `Step {current} of {total}: {legend}` |
-| `previous-aria-label` | `{label} to {legend}`                 |
-| `next-aria-label`     | `{label} to {legend}`                 |
-| `progress-aria-label` | Uses the visible progress label       |
+| Attribute             | Property            | Default                               |
+| --------------------- | ------------------- | ------------------------------------- |
+| `previous-label`      | `previousLabel`     | `Back`                                |
+| `next-label`          | `nextLabel`         | `Next`                                |
+| `progress-label`      | `progressLabel`     | `Step {current} of {total}: {legend}` |
+| `previous-aria-label` | `previousAriaLabel` | `{label} to {legend}`                 |
+| `next-aria-label`     | `nextAriaLabel`     | `{label} to {legend}`                 |
+| `progress-aria-label` | `progressAriaLabel` | Uses the visible progress label       |
+
+These properties return the authored attribute (`string | null`), not the
+resolved template. Assign a string to set it, or `null` or `undefined` to remove
+the instance override. Pre-definition assignments are replayed through the
+setters. Valid attribute and property changes update labels in place.
 
 Visible templates accept `{legend}`, `{current}`, and `{total}`. For navigation
 buttons, the tokens describe the destination section. For progress, they
@@ -138,6 +143,59 @@ Translate the authored legends, fields, and submit labels too. See the
 
 The component does not translate the browser’s validation messages.
 Navigation/progress label-attribute changes update in place.
+
+### Share navigation labels across forms
+
+Put one inline configuration script in the document to supply defaults for
+every instance:
+
+```html
+<script type="application/json" data-form-fieldset-progress-config>
+  {
+    "previous-label": "Retour",
+    "next-label": "Continuer vers {legend}",
+    "progress-label": "{current} sur {total} : {legend}"
+  }
+</script>
+```
+
+Translate each form’s authored legends and fields as well. A form can override
+one label with an attribute such as `next-label="Suivant"` without replacing the
+other shared defaults. Resolution is independent per key: instance attribute,
+then shared configuration, then the defaults above. When the resolved visible
+button template includes `{legend}` and neither scope supplies an accessible-name
+override, the visible text supplies its native name.
+
+The script must have an empty `data-form-fieldset-progress-config` marker,
+`type="application/json"`, and no `src`. Its JSON must be an object containing
+only the six navigation/progress attribute names above, with string values.
+Visible labels must be nonempty; an empty accessible-name string uses the
+visible label. Shared visible templates accept `{legend}`, `{current}`, and
+`{total}`; shared accessible-name templates also accept `{label}`. Unknown
+keys or braced tokens are errors. Existing instance-template parsing is
+unchanged. No dictionaries, named scopes, or automatic translation from `lang`
+are provided. Review-screen strings are not part of this shared configuration.
+
+After editing or replacing the script, call `refreshLabels()` on each affected,
+ready instance:
+
+```js
+const progress = document.querySelector('form-fieldset-progress');
+const updated = progress.refreshLabels();
+```
+
+This rereads the six labels without changing the current step, rebuilding
+review, replacing controls, moving focus, changing field values, or emitting
+ready/navigation events. It does not rescan fields or refresh review wording.
+There is no document observer; validated script text is cached between reads.
+
+`refreshLabels()` returns `false` when disconnected or not ready. Invalid shared
+configuration returns `false`, emits `form-fieldset-progress:error`, and leaves
+the working labels and ready state intact. Fix it and call again. Invalid
+initial configuration follows the existing setup failure path: restore the
+native form, emit an error, and require `refresh()` to retry. Invalid
+navigation-label attribute/property edits retain that existing full fallback
+behavior too; unlike `refreshLabels()`, they can tear down enhancement.
 
 ## Supply your own controls
 
@@ -326,16 +384,17 @@ See the [source](form-fieldset-progress.js),
 [TypeScript declarations](form-fieldset-progress.d.ts), and
 [custom-elements manifest](custom-elements.json) for the implementation and types.
 
-| Member        | Behavior                                                                                               |
-| ------------- | ------------------------------------------------------------------------------------------------------ |
-| `state`       | Read-only: `idle`, `ready`, or `error`                                                                 |
-| `form`        | Read-only controlled form, or `null` when inactive                                                     |
-| `stepIndex`   | Read-only zero-based active index; `0` when inactive                                                   |
-| `stepCount`   | Read-only section count; `0` when inactive                                                             |
-| `next()`      | Validate and advance; return whether navigation succeeded                                              |
-| `previous()`  | Go back without validation; return whether navigation succeeded                                        |
-| `goTo(index)` | Navigate to a zero-based index, validating sections crossed forward                                    |
-| `refresh()`   | Restore authored markup, re-read configuration, and restart at the first section; return setup success |
+| Member            | Behavior                                                                                                                                    |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `state`           | Read-only: `idle`, `ready`, or `error`                                                                                                      |
+| `form`            | Read-only controlled form, or `null` when inactive                                                                                          |
+| `stepIndex`       | Read-only zero-based active index; `0` when inactive                                                                                        |
+| `stepCount`       | Read-only section count; `0` when inactive                                                                                                  |
+| `next()`          | Validate and advance; return whether navigation succeeded                                                                                   |
+| `previous()`      | Go back without validation; return whether navigation succeeded                                                                             |
+| `goTo(index)`     | Navigate to a zero-based index, validating sections crossed forward                                                                         |
+| `refresh()`       | Restore authored markup, re-read configuration, and restart at the first section; return setup success                                      |
+| `refreshLabels()` | Reread navigation/progress labels in place; return false when inactive or invalid. Invalid updates emit an error and retain the working UI. |
 
 `next()` and `previous()` return `false` at their boundaries or before readiness.
 Validation failures and canceled navigation return `false`. `goTo()` throws
@@ -346,12 +405,12 @@ section returns `true` without changing focus or emitting a change event.
 
 All events bubble from the component:
 
-| Event                                 | When it fires                                                                     | Detail                                                                |
-| ------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `form-fieldset-progress:ready`        | After successful setup                                                            | `stepIndex`, `stepCount`, `fieldset`                                  |
-| `form-fieldset-progress:beforechange` | After applicable navigation checks, before rendering or focus changes; cancelable | Destination `stepIndex`, `stepCount`, `fieldset`, and `previousIndex` |
-| `form-fieldset-progress:change`       | After the active section changes and any navigation focus update                  | Active `stepIndex`, `stepCount`, `fieldset`, and `previousIndex`      |
-| `form-fieldset-progress:error`        | After setup fails and authored markup is restored                                 | `error`                                                               |
+| Event                                 | When it fires                                                                                                    | Detail                                                                |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `form-fieldset-progress:ready`        | After successful setup                                                                                           | `stepIndex`, `stepCount`, `fieldset`                                  |
+| `form-fieldset-progress:beforechange` | After applicable navigation checks, before rendering or focus changes; cancelable                                | Destination `stepIndex`, `stepCount`, `fieldset`, and `previousIndex` |
+| `form-fieldset-progress:change`       | After the active section changes and any navigation focus update                                                 | Active `stepIndex`, `stepCount`, `fieldset`, and `previousIndex`      |
+| `form-fieldset-progress:error`        | After setup fails and authored markup is restored, or a label-only refresh fails without changing the working UI | `error`                                                               |
 
 ```js
 const element = document.querySelector('form-fieldset-progress');

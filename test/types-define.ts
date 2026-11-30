@@ -6,6 +6,16 @@ const state: 'idle' | 'ready' | 'error' = element.state;
 const form: HTMLFormElement | null = element.form;
 const index: number = element.stepIndex;
 const count: number = element.stepCount;
+element.previousLabel = 'Retour';
+element.nextLabel = 'Continuer';
+element.progressLabel = '{current}/{total} : {legend}';
+element.previousAriaLabel = '{label} : {legend}';
+element.nextAriaLabel = null;
+element.progressAriaLabel = undefined;
+const label: string | null = element.nextLabel;
+const relabeled: boolean = element.refreshLabels();
+// @ts-expect-error Labels accept authored strings or nullish removal.
+element.nextLabel = 42;
 const success: boolean =
 	element.next() &&
 	element.previous() &&
@@ -39,4 +49,4 @@ element.addEventListener('form-fieldset-progress:error', (event) => {
 element.goTo('first');
 // @ts-expect-error State is read-only.
 element.state = 'ready';
-console.log(registered, state, form, index, count, success);
+console.log(registered, state, form, index, count, success, label, relabeled);

@@ -10,6 +10,64 @@ const ariaDefaults = {
 	'next-aria-label': '{label} to {legend}',
 	'progress-aria-label': '{label}',
 };
+const labelProperties = {
+	previousLabel: 'previous-label',
+	nextLabel: 'next-label',
+	progressLabel: 'progress-label',
+	previousAriaLabel: 'previous-aria-label',
+	nextAriaLabel: 'next-aria-label',
+	progressAriaLabel: 'progress-aria-label',
+};
+const sharedConfigurations = new WeakMap();
+
+function sharedLabels(document) {
+	const scripts = document.querySelectorAll(
+		'[data-form-fieldset-progress-config]',
+	);
+	if (scripts.length > 1)
+		throw new Error(
+			'Use one form-fieldset-progress configuration script per document.',
+		);
+	if (!scripts.length) return {};
+	const script = scripts[0];
+	if (
+		script.localName !== 'script' ||
+		script.type.trim().toLowerCase() !== 'application/json' ||
+		script.hasAttribute('src') ||
+		script.getAttribute('data-form-fieldset-progress-config') !== ''
+	)
+		throw new Error(
+			'Use an inline application/json script with an empty data-form-fieldset-progress-config marker.',
+		);
+	const text = script.textContent;
+	const cached = sharedConfigurations.get(script);
+	if (cached?.text === text) return cached.labels;
+	const labels = JSON.parse(text);
+	if (!labels || typeof labels !== 'object' || Array.isArray(labels))
+		throw new Error('Shared navigation labels must be an object.');
+	for (const [name, value] of Object.entries(labels)) {
+		if (!Object.values(labelProperties).includes(name))
+			throw new Error(`Unknown shared navigation label: ${name}.`);
+		if (typeof value !== 'string' || (name in defaults && !value.trim()))
+			throw new Error(
+				`${name} must be ${name in defaults ? 'a nonempty string' : 'a string'}.`,
+			);
+		for (const [, token] of value.matchAll(/\{([^{}]*)\}/g)) {
+			if (
+				![
+					'legend',
+					'current',
+					'total',
+					...(name in ariaDefaults ? ['label'] : []),
+				].includes(token)
+			)
+				throw new Error(`Unsupported token {${token}} in ${name}.`);
+		}
+	}
+	sharedConfigurations.set(script, { text, labels });
+	return labels;
+}
+
 const reviewDefaults = {
 	'review-label': 'Review',
 	'review-empty-label': 'Not provided',
@@ -82,6 +140,7 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 		this._session = null;
 		this._invalidTarget = null;
 		this._invalidTimer = null;
+		this._labels = null;
 	}
 
 	get state() {
@@ -100,7 +159,56 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 		return this._steps.length;
 	}
 
+	get previousLabel() {
+		return this.getAttribute('previous-label');
+	}
+	set previousLabel(value) {
+		this._setLabelAttribute('previous-label', value);
+	}
+	get nextLabel() {
+		return this.getAttribute('next-label');
+	}
+	set nextLabel(value) {
+		this._setLabelAttribute('next-label', value);
+	}
+	get progressLabel() {
+		return this.getAttribute('progress-label');
+	}
+	set progressLabel(value) {
+		this._setLabelAttribute('progress-label', value);
+	}
+	get previousAriaLabel() {
+		return this.getAttribute('previous-aria-label');
+	}
+	set previousAriaLabel(value) {
+		this._setLabelAttribute('previous-aria-label', value);
+	}
+	get nextAriaLabel() {
+		return this.getAttribute('next-aria-label');
+	}
+	set nextAriaLabel(value) {
+		this._setLabelAttribute('next-aria-label', value);
+	}
+	get progressAriaLabel() {
+		return this.getAttribute('progress-aria-label');
+	}
+	set progressAriaLabel(value) {
+		this._setLabelAttribute('progress-aria-label', value);
+	}
+
+	_setLabelAttribute(name, value) {
+		if (value === null || value === undefined) this.removeAttribute(name);
+		else this.setAttribute(name, value);
+	}
+
 	connectedCallback() {
+		for (const property of Object.keys(labelProperties)) {
+			if (Object.hasOwn(this, property)) {
+				const value = this[property];
+				delete this[property];
+				this[property] = value;
+			}
+		}
 		queueMicrotask(() => {
 			if (this.isConnected && this._state === 'idle') this.refresh();
 		});
@@ -112,13 +220,33 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 
 	attributeChangedCallback(name, oldValue, newValue) {
 		if (oldValue === newValue || this._state !== 'ready') return;
-		if (
-			references.includes(name) ||
-			reviewAttributes.includes(name) ||
-			!this._labelsValid()
-		)
+		if (references.includes(name) || reviewAttributes.includes(name))
 			this.refresh();
-		else this._render();
+		else {
+			try {
+				this._updateLabels();
+			} catch {
+				// Attribute failures retain the existing native-form fallback.
+				this.refresh();
+			}
+		}
+	}
+
+	/** Update navigation/progress labels without restarting the form or rebuilding review. */
+	refreshLabels() {
+		if (!this.isConnected || this._state !== 'ready') return false;
+		try {
+			this._updateLabels();
+			return true;
+		} catch (error) {
+			this._emit('error', { error });
+			return false;
+		}
+	}
+
+	_updateLabels() {
+		this._labels = this._readLabels();
+		this._renderLabels();
 	}
 
 	/** Re-read authored markup; restore the original UI before attempting setup. */
@@ -292,10 +420,7 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 			}
 		}
 		this._buildReview();
-		if (!this._labelsValid())
-			throw new Error(
-				'Visible label templates must produce nonempty text.',
-			);
+		this._labels = this._readLabels();
 	}
 
 	_reference(attribute, tagName) {
@@ -799,6 +924,10 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 			this._set(label, `${prefix}status`, '');
 			this._set(label, 'hidden', this.stepCount === 1 ? '' : null);
 		}
+		this._renderLabels();
+	}
+
+	_renderLabels() {
 		this._label(this._previous, 'previous', Math.max(0, this._index - 1));
 		this._label(
 			this._next,
@@ -838,11 +967,11 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 		const text = this._template(`${name}-label`, index);
 		const label = button.querySelector(`[${prefix}label]`) || button;
 		this._text(label, text);
-		const destinationVisible = this.getAttribute(`${name}-label`)?.includes(
-			'{legend}',
-		);
+		const destinationVisible =
+			this._labels.templates[`${name}-label`].includes('{legend}');
 		const accessible =
-			!this.hasAttribute(`${name}-aria-label`) && destinationVisible
+			!this._labels.explicit.has(`${name}-aria-label`) &&
+			destinationVisible
 				? text
 				: this._template(`${name}-aria-label`, index, text);
 		const accessibleName = accessible.includes(text)
@@ -855,26 +984,37 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 		);
 	}
 
-	_labelsValid() {
-		return Object.keys(defaults).every((attribute) =>
-			this._steps.every((_, index) =>
-				this._template(attribute, index).trim(),
-			),
-		);
+	_readLabels() {
+		const overrides = { ...sharedLabels(this.ownerDocument) };
+		for (const attribute of Object.values(labelProperties)) {
+			if (this.hasAttribute(attribute))
+				overrides[attribute] = this.getAttribute(attribute);
+		}
+		const labels = {
+			templates: { ...defaults, ...ariaDefaults, ...overrides },
+			explicit: new Set(Object.keys(overrides)),
+		};
+		if (
+			!Object.keys(defaults).every((attribute) =>
+				this._steps.every((_, index) =>
+					this._template(attribute, index, '', labels).trim(),
+				),
+			)
+		)
+			throw new Error(
+				'Visible label templates must produce nonempty text.',
+			);
+		return labels;
 	}
 
-	_template(attribute, index, label = '') {
+	_template(attribute, index, label = '', labels = this._labels) {
 		const tokens = {
 			legend: this._steps[index].legend.textContent.trim(),
 			current: String(index + 1),
 			total: String(this.stepCount),
 			label,
 		};
-		const template =
-			this.getAttribute(attribute) ??
-			defaults[attribute] ??
-			ariaDefaults[attribute] ??
-			'{label}';
+		const template = labels.templates[attribute];
 		return (
 			template
 				.replace(
@@ -956,6 +1096,7 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 		this._reviewList = null;
 		this._navigation = null;
 		this._submits = [];
+		this._labels = null;
 		this._state = 'idle';
 	}
 }
