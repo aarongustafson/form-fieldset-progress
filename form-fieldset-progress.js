@@ -220,6 +220,7 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 
 	attributeChangedCallback(name, oldValue, newValue) {
 		if (oldValue === newValue || this._state !== 'ready') return;
+		if (name === 'no-validation') return;
 		if (references.includes(name) || reviewAttributes.includes(name))
 			this.refresh();
 		else {

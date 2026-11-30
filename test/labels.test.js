@@ -131,6 +131,35 @@ it('retains the native form on invalid initial configuration and never interpret
 	expect(host.refreshLabels()).toBe(false);
 });
 
+it('does not retry rejected labels when validation is toggled', async () => {
+	const script = shared({ 'previous-label': 'Working' });
+	const host = await fixture();
+	host.goTo(1);
+	const button = host.querySelector('[data-fieldset-progress-previous]');
+	button.focus();
+	const error = vi.fn();
+	const ready = vi.fn();
+	host.addEventListener('form-fieldset-progress:error', error);
+	host.addEventListener('form-fieldset-progress:ready', ready);
+	script.textContent = '{';
+	expect(host.refreshLabels()).toBe(false);
+	for (const enabled of [true, false]) {
+		host.toggleAttribute('no-validation', enabled);
+		expect(host.state).toBe('ready');
+		expect(host.stepIndex).toBe(1);
+		expect(host.querySelector('[data-fieldset-progress-previous]')).toBe(
+			button,
+		);
+		expect(button.textContent).toBe('Working');
+		expect(document.activeElement).toBe(button);
+	}
+	expect(error).toHaveBeenCalledOnce();
+	expect(ready).not.toHaveBeenCalled();
+	script.textContent = '{"previous-label":"Recovered"}';
+	expect(host.refreshLabels()).toBe(true);
+	expect(button.textContent).toBe('Recovered');
+});
+
 it('validates script shape, duplicate markers and JSON before caching configuration', async () => {
 	const script = shared({ 'next-label': 'Working' });
 	const host = await fixture();
