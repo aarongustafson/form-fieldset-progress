@@ -98,7 +98,9 @@ it.each(
 		{ 'next-label': 42 },
 		{ 'next-label': '{unknown}' },
 		{ 'next-label': '{label}' },
-		{ 'review-label': 'Out of scope' },
+		{ 'review-ref': 'Out of scope' },
+		{ 'review-empty-label': '' },
+		{ 'review-checked-label': false },
 	].map((value) => [value]),
 )('rejects invalid shared data atomically and recovers: %j', async (value) => {
 	const script = shared({ 'next-label': 'Working' });
@@ -188,6 +190,8 @@ it('replays label properties assigned before definition', async () => {
 	host.innerHTML =
 		'<form><fieldset><legend>First</legend></fieldset><fieldset><legend>Second</legend></fieldset><button type="submit">Send</button></form>';
 	host.nextLabel = 'Before definition';
+	host.reviewLabel = 'Check answers';
+	host.setAttribute('review-panel', '');
 	document.body.append(host);
 	customElements.define(
 		'late-fieldset-labels',
@@ -196,7 +200,174 @@ it('replays label properties assigned before definition', async () => {
 	await tick();
 	expect(Object.hasOwn(host, 'nextLabel')).toBe(false);
 	expect(host.getAttribute('next-label')).toBe('Before definition');
+	expect(Object.hasOwn(host, 'reviewLabel')).toBe(false);
+	expect(host.getAttribute('review-label')).toBe('Check answers');
+	expect(
+		host.querySelector('legend[data-fieldset-progress-review-title]')
+			.textContent,
+	).toBe('Check answers');
 	expect(
 		host.querySelector('[data-fieldset-progress-next]').textContent,
 	).toBe('Before definition');
+});
+
+it('shares literal review labels with per-instance reflected overrides and nullish removal', async () => {
+	shared({
+		'review-label': 'Vérifier {legend}',
+		'review-empty-label': 'Non renseigné',
+		'review-checked-label': 'Oui',
+		'review-unchecked-label': 'Non',
+	});
+	const first = await fixture();
+	first.setAttribute('review-panel', '');
+	const second = await fixture();
+	second.setAttribute('review-panel', '');
+	for (const [property, attribute, value] of [
+		['reviewLabel', 'review-label', 'Check answers'],
+		['reviewEmptyLabel', 'review-empty-label', 'No answer'],
+		['reviewCheckedLabel', 'review-checked-label', 'Checked'],
+		['reviewUncheckedLabel', 'review-unchecked-label', 'Unchecked'],
+	]) {
+		expect(first[property]).toBe(null);
+		first[property] = value;
+		expect(first.getAttribute(attribute)).toBe(value);
+		expect(second[property]).toBe(null);
+		first[property] = null;
+		expect(first.hasAttribute(attribute)).toBe(false);
+		first[property] = value;
+		first[property] = undefined;
+		expect(first[property]).toBe(null);
+	}
+	expect(
+		first.querySelector('[data-fieldset-progress-review-title]')
+			.textContent,
+	).toBe('Vérifier {legend}');
+	first.goTo(1);
+	expect(
+		first
+			.querySelector('[data-fieldset-progress-next]')
+			.getAttribute('aria-label'),
+	).toBe('Next to Vérifier {legend}');
+});
+
+it.each([false, true])(
+	'updates generated wording, not answers or authored review content, in place (authored=%s)',
+	async (authored) => {
+		const script = shared({});
+		const host = await fixture();
+		host.querySelector('fieldset').insertAdjacentHTML(
+			'beforeend',
+			`<label>Empty <input name="empty"></label>
+		<label><input name="checked" type="checkbox" checked> Checked</label>
+		<label><input name="unchecked" type="checkbox"> Unchecked</label>
+		<label>Literal <input name="literal" value="Selected"></label>`,
+		);
+		if (authored) {
+			host.querySelector('form').insertAdjacentHTML(
+				'beforeend',
+				'<fieldset id="authored-review" hidden><legend>Author title</legend><p>Keep this explanation.</p><dl><div>Original summary</div></dl></fieldset>',
+			);
+			host.setAttribute('review-ref', 'authored-review');
+		} else host.setAttribute('review-panel', '');
+		const review = host.querySelector(
+			'[data-fieldset-progress-review-panel]',
+		);
+		const legend = review.querySelector('legend');
+		const list = review.querySelector('dl');
+		const original = list.firstChild;
+		host.goTo(2);
+		const nodes = Array.from(list.querySelectorAll('*'));
+		const definitions = Array.from(list.querySelectorAll('dd'));
+		const emptyText = definitions[1].firstChild;
+		const previous = host.querySelector(
+			'[data-fieldset-progress-previous]',
+		);
+		previous.focus();
+		const notified = vi.fn();
+		for (const name of ['ready', 'change', 'beforechange'])
+			host.addEventListener(`form-fieldset-progress:${name}`, notified);
+		// Label refresh must not reread changes made since the last review entry.
+		host.querySelector('[name=checked]').checked = false;
+		script.textContent = JSON.stringify({
+			'review-label': '<b>Vérifier</b>',
+			'review-empty-label': 'Non renseigné',
+			'review-checked-label': 'Oui',
+			'review-unchecked-label': 'Non',
+		});
+		expect(host.refreshLabels()).toBe(true);
+		expect(host.stepIndex).toBe(2);
+		expect(document.activeElement).toBe(previous);
+		const current = Array.from(list.querySelectorAll('*'));
+		expect(current).toHaveLength(nodes.length);
+		expect(nodes.every((node, index) => node === current[index])).toBe(
+			true,
+		);
+		expect(definitions[1].firstChild).toBe(emptyText);
+		expect(definitions.map((node) => node.textContent)).toEqual([
+			'Ada',
+			'Non renseigné',
+			'Oui',
+			'Non',
+			'Selected',
+			'London',
+		]);
+		expect(review.querySelector('legend')).toBe(legend);
+		expect(legend.textContent).toBe(
+			authored ? 'Author title' : '<b>Vérifier</b>',
+		);
+		expect(legend.querySelector('b')).toBe(null);
+		expect(host.querySelector('progress').labels[0].textContent).toBe(
+			authored
+				? 'Step 3 of 3: Author title'
+				: 'Step 3 of 3: <b>Vérifier</b>',
+		);
+		expect(notified).not.toHaveBeenCalled();
+		host.remove();
+		expect(host.refreshLabels()).toBe(false);
+		if (authored) {
+			expect(review.hidden).toBe(true);
+			expect(list.firstChild).toBe(original);
+			expect(legend.textContent).toBe('Author title');
+			expect(review.querySelector('p').textContent).toBe(
+				'Keep this explanation.',
+			);
+		}
+	},
+);
+
+it('keeps review attribute edits in place and retains all working wording on invalid edits', async () => {
+	const host = await fixture();
+	host.querySelector('fieldset').insertAdjacentHTML(
+		'beforeend',
+		'<label>Empty <input name="empty"></label>',
+	);
+	host.setAttribute('review-panel', '');
+	host.goTo(2);
+	const list = host.querySelector('[data-fieldset-progress-review]');
+	const entry = list.firstChild;
+	const empty = list.querySelectorAll('dd')[1];
+	const previous = host.querySelector('[data-fieldset-progress-previous]');
+	previous.focus();
+	const error = vi.fn();
+	const ready = vi.fn();
+	host.addEventListener('form-fieldset-progress:error', error);
+	host.addEventListener('form-fieldset-progress:ready', ready);
+	host.reviewLabel = 'Check answers';
+	host.reviewEmptyLabel = 'No answer';
+	expect(host.stepIndex).toBe(2);
+	expect(list.firstChild).toBe(entry);
+	expect(empty.textContent).toBe('No answer');
+	expect(document.activeElement).toBe(previous);
+	host.reviewEmptyLabel = ' ';
+	expect(host.state).toBe('ready');
+	expect(host.stepIndex).toBe(2);
+	expect(list.firstChild).toBe(entry);
+	expect(empty.textContent).toBe('No answer');
+	expect(
+		host.querySelector('[data-fieldset-progress-review-title]').textContent,
+	).toBe('Check answers');
+	expect(error).toHaveBeenCalledOnce();
+	expect(ready).not.toHaveBeenCalled();
+	host.reviewEmptyLabel = null;
+	expect(empty.textContent).toBe('Not provided');
 });

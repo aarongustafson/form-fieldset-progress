@@ -10,6 +10,12 @@ const ariaDefaults = {
 	'next-aria-label': '{label} to {legend}',
 	'progress-aria-label': '{label}',
 };
+const reviewDefaults = {
+	'review-label': 'Review',
+	'review-empty-label': 'Not provided',
+	'review-checked-label': 'Selected',
+	'review-unchecked-label': 'Not selected',
+};
 const labelProperties = {
 	previousLabel: 'previous-label',
 	nextLabel: 'next-label',
@@ -17,6 +23,10 @@ const labelProperties = {
 	previousAriaLabel: 'previous-aria-label',
 	nextAriaLabel: 'next-aria-label',
 	progressAriaLabel: 'progress-aria-label',
+	reviewLabel: 'review-label',
+	reviewEmptyLabel: 'review-empty-label',
+	reviewCheckedLabel: 'review-checked-label',
+	reviewUncheckedLabel: 'review-unchecked-label',
 };
 const sharedConfigurations = new WeakMap();
 
@@ -44,14 +54,16 @@ function sharedLabels(document) {
 	if (cached?.text === text) return cached.labels;
 	const labels = JSON.parse(text);
 	if (!labels || typeof labels !== 'object' || Array.isArray(labels))
-		throw new Error('Shared navigation labels must be an object.');
+		throw new Error('Shared labels must be an object.');
 	for (const [name, value] of Object.entries(labels)) {
 		if (!Object.values(labelProperties).includes(name))
-			throw new Error(`Unknown shared navigation label: ${name}.`);
-		if (typeof value !== 'string' || (name in defaults && !value.trim()))
+			throw new Error(`Unknown shared label: ${name}.`);
+		const nonempty = name in defaults || name in reviewDefaults;
+		if (typeof value !== 'string' || (nonempty && !value.trim()))
 			throw new Error(
-				`${name} must be ${name in defaults ? 'a nonempty string' : 'a string'}.`,
+				`${name} must be ${nonempty ? 'a nonempty string' : 'a string'}.`,
 			);
+		if (name in reviewDefaults) continue;
 		for (const [, token] of value.matchAll(/\{([^{}]*)\}/g)) {
 			if (
 				![
@@ -68,17 +80,7 @@ function sharedLabels(document) {
 	return labels;
 }
 
-const reviewDefaults = {
-	'review-label': 'Review',
-	'review-empty-label': 'Not provided',
-	'review-checked-label': 'Selected',
-	'review-unchecked-label': 'Not selected',
-};
-const reviewAttributes = [
-	'review-panel',
-	'review-ref',
-	...Object.keys(reviewDefaults),
-];
+const reviewAttributes = ['review-panel', 'review-ref'];
 const references = [
 	'previous-ref',
 	'next-ref',
@@ -123,6 +125,7 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 			...Object.keys(defaults),
 			...Object.keys(ariaDefaults),
 			...reviewAttributes,
+			...Object.keys(reviewDefaults),
 			'no-validation',
 		];
 	}
@@ -141,6 +144,8 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 		this._invalidTarget = null;
 		this._invalidTimer = null;
 		this._labels = null;
+		this._reviewMessages = new Map();
+		this._reviewTitle = null;
 	}
 
 	get state() {
@@ -195,6 +200,30 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 	set progressAriaLabel(value) {
 		this._setLabelAttribute('progress-aria-label', value);
 	}
+	get reviewLabel() {
+		return this.getAttribute('review-label');
+	}
+	set reviewLabel(value) {
+		this._setLabelAttribute('review-label', value);
+	}
+	get reviewEmptyLabel() {
+		return this.getAttribute('review-empty-label');
+	}
+	set reviewEmptyLabel(value) {
+		this._setLabelAttribute('review-empty-label', value);
+	}
+	get reviewCheckedLabel() {
+		return this.getAttribute('review-checked-label');
+	}
+	set reviewCheckedLabel(value) {
+		this._setLabelAttribute('review-checked-label', value);
+	}
+	get reviewUncheckedLabel() {
+		return this.getAttribute('review-unchecked-label');
+	}
+	set reviewUncheckedLabel(value) {
+		this._setLabelAttribute('review-unchecked-label', value);
+	}
 
 	_setLabelAttribute(name, value) {
 		if (value === null || value === undefined) this.removeAttribute(name);
@@ -223,6 +252,7 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 		if (name === 'no-validation') return;
 		if (references.includes(name) || reviewAttributes.includes(name))
 			this.refresh();
+		else if (Object.hasOwn(reviewDefaults, name)) this.refreshLabels();
 		else {
 			try {
 				this._updateLabels();
@@ -233,7 +263,7 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 		}
 	}
 
-	/** Update navigation/progress labels without restarting the form or rebuilding review. */
+	/** Update labels without restarting the form or rebuilding review. */
 	refreshLabels() {
 		if (!this.isConnected || this._state !== 'ready') return false;
 		try {
@@ -420,8 +450,8 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 				);
 			}
 		}
-		this._buildReview();
 		this._labels = this._readLabels();
+		this._buildReview();
 	}
 
 	_reference(attribute, tagName) {
@@ -443,14 +473,11 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 
 	_buildReview() {
 		if (!this._review && !this.hasAttribute('review-panel')) return;
-		for (const attribute of Object.keys(reviewDefaults)) {
-			if (!this._reviewMessage(attribute))
-				throw new Error(`${attribute} must contain nonempty text.`);
-		}
 		if (!this._review) {
 			this._review = this._create('fieldset', 'review-panel', this._form);
 			const legend = this._create('legend', 'review-title', this._review);
 			legend.textContent = this._reviewMessage('review-label');
+			this._reviewTitle = legend.firstChild;
 		}
 		const legend = Array.from(this._review.children).find(
 			(child) => child.localName === 'legend',
@@ -466,9 +493,7 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 	}
 
 	_reviewMessage(attribute) {
-		return (
-			this.getAttribute(attribute) ?? reviewDefaults[attribute]
-		).trim();
+		return this._labels.templates[attribute].trim();
 	}
 
 	_reviewLabel(control) {
@@ -487,6 +512,7 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 	}
 
 	_renderReview() {
+		this._reviewMessages.clear();
 		const groups = new Map();
 		for (const control of this._form.elements) {
 			if (
@@ -520,6 +546,7 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 			const control = controls[0];
 			let label = this._reviewLabel(control);
 			let values;
+			let message;
 			if (
 				control.type === 'radio' ||
 				(control.type === 'checkbox' && controls.length > 1)
@@ -537,13 +564,10 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 					.filter((item) => item.checked)
 					.map((item) => this._reviewLabel(item));
 			} else if (control.type === 'checkbox') {
-				values = [
-					this._reviewMessage(
-						control.checked
-							? 'review-checked-label'
-							: 'review-unchecked-label',
-					),
-				];
+				message = control.checked
+					? 'review-checked-label'
+					: 'review-unchecked-label';
+				values = [this._reviewMessage(message)];
 			} else if (control.localName === 'select') {
 				values = Array.from(control.selectedOptions)
 					.filter(
@@ -580,8 +604,11 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 				}
 				definition.append(list);
 			} else {
+				if (!values.length) message = 'review-empty-label';
 				definition.textContent =
 					values[0] ?? this._reviewMessage('review-empty-label');
+				if (message)
+					this._reviewMessages.set(definition.firstChild, message);
 			}
 			entry.append(term, definition);
 			entries.push(entry);
@@ -929,6 +956,12 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 	}
 
 	_renderLabels() {
+		if (this._reviewTitle)
+			this._reviewTitle.data = this._reviewMessage('review-label');
+		for (const [node, attribute] of this._reviewMessages) {
+			if (this._reviewList.contains(node))
+				node.data = this._reviewMessage(attribute);
+		}
 		this._label(this._previous, 'previous', Math.max(0, this._index - 1));
 		this._label(
 			this._next,
@@ -992,9 +1025,20 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 				overrides[attribute] = this.getAttribute(attribute);
 		}
 		const labels = {
-			templates: { ...defaults, ...ariaDefaults, ...overrides },
+			templates: {
+				...defaults,
+				...ariaDefaults,
+				...reviewDefaults,
+				...overrides,
+			},
 			explicit: new Set(Object.keys(overrides)),
 		};
+		if (this._review || this.hasAttribute('review-panel')) {
+			for (const attribute of Object.keys(reviewDefaults)) {
+				if (!labels.templates[attribute].trim())
+					throw new Error(`${attribute} must contain nonempty text.`);
+			}
+		}
 		if (
 			!Object.keys(defaults).every((attribute) =>
 				this._steps.every((_, index) =>
@@ -1095,6 +1139,8 @@ export class FormFieldsetProgressElement extends HTMLElementBase {
 		this._progressLabelContainer = null;
 		this._review = null;
 		this._reviewList = null;
+		this._reviewTitle = null;
+		this._reviewMessages.clear();
 		this._navigation = null;
 		this._submits = [];
 		this._labels = null;

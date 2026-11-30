@@ -12,10 +12,17 @@ element.progressLabel = '{current}/{total} : {legend}';
 element.previousAriaLabel = '{label} : {legend}';
 element.nextAriaLabel = null;
 element.progressAriaLabel = undefined;
+element.reviewLabel = 'Vérification';
+element.reviewEmptyLabel = 'Non renseigné';
+element.reviewCheckedLabel = null;
+element.reviewUncheckedLabel = undefined;
+const reviewLabel: string | null = element.reviewLabel;
 const label: string | null = element.nextLabel;
 const relabeled: boolean = element.refreshLabels();
 // @ts-expect-error Labels accept authored strings or nullish removal.
 element.nextLabel = 42;
+// @ts-expect-error Review labels use strings or nullish removal, not booleans.
+element.reviewCheckedLabel = true;
 const success: boolean =
 	element.next() &&
 	element.previous() &&
@@ -49,4 +56,14 @@ element.addEventListener('form-fieldset-progress:error', (event) => {
 element.goTo('first');
 // @ts-expect-error State is read-only.
 element.state = 'ready';
-console.log(registered, state, form, index, count, success, label, relabeled);
+console.log(
+	registered,
+	state,
+	form,
+	index,
+	count,
+	success,
+	label,
+	reviewLabel,
+	relabeled,
+);
