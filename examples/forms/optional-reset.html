@@ -1,0 +1,28 @@
+<form-fieldset-progress id="reset-demo">
+	<form action="/example" method="post">
+		<fieldset>
+			<legend>Contact</legend>
+			<label for="reset-name">Name</label>
+			<input
+				id="reset-name"
+				name="name"
+				autocomplete="name"
+				required=""
+			/>
+		</fieldset>
+		<fieldset>
+			<legend>Delivery notes</legend>
+			<label
+				>Notes
+				<textarea name="notes"></textarea>
+			</label>
+		</fieldset>
+		<button type="submit">Send</button>
+		<button type="reset">Start over</button>
+		<p
+			role="status"
+			data-result=""
+			data-success="Demo complete. No data was sent."
+		></p>
+	</form>
+</form-fieldset-progress>

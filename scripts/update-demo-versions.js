@@ -9,7 +9,7 @@ const packageJson = JSON.parse(
 );
 const version = packageJson.version;
 const packageName = packageJson.name;
-const esmPath = join(rootDir, 'demo', 'esm.html');
+const esmPath = join(rootDir, 'examples', 'forms', 'register-esm.html');
 let esmContent = readFileSync(esmPath, 'utf-8');
 
 esmContent = esmContent.replace(
@@ -21,4 +21,4 @@ esmContent = esmContent.replace(
 );
 
 writeFileSync(esmPath, esmContent, 'utf-8');
-console.log(`Updated demo/esm.html to version ${version}`);
+console.log(`Updated authored esm.sh registration to version ${version}`);

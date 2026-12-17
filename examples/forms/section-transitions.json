@@ -1,0 +1,28 @@
+{
+	"id": "section-transitions",
+	"title": "You can also animate section changes",
+	"description": "section-transitions-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "You can also animate section changes code 12",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "section-transitions.html",
+		"behavior": { "file": "behavior.js", "export": "mountAnimated" }
+	},
+	"sources": [
+		{
+			"file": "section-transitions.html",
+			"language": "html",
+			"include": ["L1-L37", "L43-L44"]
+		},
+		{
+			"file": "animation-setup.html",
+			"language": "html",
+			"highlight": ["L1-L4"]
+		}
+	],
+	"storybook": false
+}

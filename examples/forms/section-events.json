@@ -1,0 +1,27 @@
+{
+	"id": "section-events",
+	"title": "Listen for section changes",
+	"description": "section-events-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Listen for section changes code 11",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "section-events.html",
+		"behavior": { "file": "events.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "section-events.html",
+			"language": "html",
+			"include": ["L1-L20", "L26-L27", "L29"]
+		},
+		{
+			"file": "events.js",
+			"language": "javascript",
+			"include": ["L2-L7", "L9-L27", "L29-L30"]
+		}
+	]
+}

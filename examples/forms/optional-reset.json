@@ -1,0 +1,22 @@
+{
+	"id": "optional-reset",
+	"title": "Form reset is supported too",
+	"description": "optional-reset-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Form reset is supported too code 13",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "optional-reset.html",
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "optional-reset.html",
+			"language": "html",
+			"include": ["L1-L21", "L27-L28"]
+		}
+	]
+}

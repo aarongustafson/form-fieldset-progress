@@ -1,0 +1,9 @@
+<script type="module">
+	try {
+		await import('../define.js');
+	} catch (error) {
+		const result = document.querySelector('#label-refresh-result');
+		result.textContent = result.dataset.failure;
+		console.error('Form enhancement could not load:', error);
+	}
+</script>

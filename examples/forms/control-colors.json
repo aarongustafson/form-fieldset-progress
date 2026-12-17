@@ -1,0 +1,23 @@
+{
+	"id": "control-colors",
+	"title": "Pair the navigation colors",
+	"description": "control-colors-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Pair the navigation colors code",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "control-colors.html",
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{ "file": "styles.css", "language": "css", "include": ["L48-L52"] },
+		{
+			"file": "control-colors.html",
+			"language": "html",
+			"include": ["L1-L17", "L23-L24"]
+		}
+	]
+}

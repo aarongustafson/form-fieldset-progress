@@ -1,0 +1,25 @@
+{
+	"id": "refresh-wording",
+	"title": "Update wording without starting over",
+	"description": "refresh-wording-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Refresh shared wording code", "live": "Live example" },
+	"live": {
+		"html": "refresh-wording.html",
+		"behavior": { "file": "shared-labels.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "refresh-wording.html",
+			"language": "html",
+			"include": ["L1-L20"]
+		},
+		{
+			"file": "shared-labels.js",
+			"language": "javascript",
+			"include": ["L1-L74"]
+		}
+	],
+	"storybook": false
+}

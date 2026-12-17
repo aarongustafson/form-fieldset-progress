@@ -1,0 +1,22 @@
+{
+	"id": "generated-review-example",
+	"title": "Generate a summary of the answers",
+	"description": "generated-review-example-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Generate a summary of the answers code",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "generated-review-example.html",
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "generated-review-example.html",
+			"language": "html",
+			"include": ["L1-L44", "L50-L51"]
+		}
+	]
+}

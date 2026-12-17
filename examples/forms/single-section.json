@@ -1,0 +1,19 @@
+{
+	"id": "single-section",
+	"title": "Use a single fieldset",
+	"description": "single-section-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Use a single fieldset code", "live": "Live example" },
+	"live": {
+		"html": "single-section.html",
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "single-section.html",
+			"language": "html",
+			"include": ["L1-L14", "L20-L21"]
+		}
+	]
+}
