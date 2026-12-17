@@ -1901,7 +1901,9 @@ export function mount(root) {
 				</p>
 				<p>
 					This example has a missing Next reference. Repair
-					configuration removes it and retries setup. The
+					configuration removes it and retries setup. If the component
+					hasn’t loaded, Repair leaves the configuration alone and
+					reports that the native form remains available. The
 					<a
 						href="https://github.com/aarongustafson/form-fieldset-progress#accessibility-and-lifecycle"
 						>lifecycle reference</a
@@ -1967,11 +1969,15 @@ export function mount(root) {
     },
     { signal },
   );
-  if (host.state === 'error')
+  if (host.state === 'error' || typeof host.refresh !== 'function')
     status.textContent = status.dataset.unavailableMessage;
   repair.addEventListener(
     'click',
     () =&gt; {
+      if (typeof host.refresh !== 'function') {
+        status.textContent = status.dataset.unavailableMessage;
+        return;
+      }
       host.removeAttribute('next-ref');
       if (host.refresh())
         status.textContent = status.dataset.repairedMessage;

@@ -21,7 +21,7 @@
 		{
 			"file": "recovery.js",
 			"language": "javascript",
-			"include": ["L2-L15", "L17-L38", "L40-L41"]
+			"include": ["L2-L15", "L17-L42", "L44-L45"]
 		}
 	]
 }

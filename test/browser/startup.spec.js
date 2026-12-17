@@ -129,3 +129,54 @@ test('failed core loading leaves the complete native form available', async ({
 	).toHaveValue('Ada');
 	await expect(page.locator('#animation-option')).toBeHidden();
 });
+
+for (const mode of ['delayed', 'failed']) {
+	test(`${mode} registration keeps Repair safe without changing the configuration`, async ({
+		page,
+	}) => {
+		const errors = [];
+		page.on('pageerror', (error) => errors.push(error.message));
+		let release;
+		const blocked = new Promise((resolve) => {
+			release = resolve;
+		});
+		await page.route('**/form-fieldset-progress.js', async (route) => {
+			if (mode === 'failed') return route.abort('failed');
+			await blocked;
+			await route.fallback();
+		});
+		await page.goto('/demo/', { waitUntil: 'commit' });
+		const host = page.locator('#failure');
+		const status = page.locator('#setup-error');
+		const repair = page.getByRole('button', {
+			name: 'Repair configuration',
+			exact: true,
+		});
+		try {
+			await expect(status).toContainText('Enhancement unavailable');
+			await repair.focus();
+			await repair.press('Enter');
+			await expect(host).toHaveAttribute('next-ref', 'missing');
+			await expect(status).toContainText('Enhancement unavailable');
+			await expect(repair).toBeFocused();
+		} finally {
+			release();
+			await page.waitForLoadState('load');
+		}
+		if (mode === 'delayed') {
+			await expect(host).toHaveJSProperty('state', 'error');
+			await repair.click();
+			await expect(host).toHaveJSProperty('state', 'ready');
+			await expect(status).toContainText('Configuration repaired');
+		}
+		expect(errors).toEqual(
+			mode === 'failed'
+				? [
+						expect.stringMatching(
+							/^(Failed to fetch dynamically imported module:|error loading dynamically imported module:|Importing a module script failed\.$)/,
+						),
+					]
+				: [],
+		);
+	});
+}

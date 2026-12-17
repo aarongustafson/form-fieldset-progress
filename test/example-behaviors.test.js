@@ -107,3 +107,32 @@ it('reports an already-failed setup and repairs it without losing entered values
 	repair.click();
 	expect(refresh).toHaveBeenCalledTimes(calls);
 });
+
+it('retains the configuration and entered values when Repair precedes registration', async () => {
+	const root = document.createElement('section');
+	root.innerHTML = `
+		<pending-fieldset-progress id="failure" next-ref="missing">
+			<form>
+				<input name="name" value="Ada">
+				<p data-result data-success="Nothing was sent."></p>
+			</form>
+		</pending-fieldset-progress>
+		<p id="setup-error"
+			data-unavailable-message="The native form remains usable."
+			data-repaired-message="Ready."></p>
+		<button type="button" id="repair">Repair</button>`;
+	document.body.append(root);
+	roots.push(root);
+	const input = root.querySelector('input');
+	input.value = 'Grace';
+	const { mount } = await loadBehavior('recovery.js');
+	cleanups.push(mount(root));
+	root.querySelector('#repair').click();
+	expect(root.querySelector('#failure').getAttribute('next-ref')).toBe(
+		'missing',
+	);
+	expect(root.querySelector('#setup-error').textContent).toBe(
+		'The native form remains usable.',
+	);
+	expect(input.value).toBe('Grace');
+});

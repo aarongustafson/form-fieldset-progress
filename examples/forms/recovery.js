@@ -23,11 +23,15 @@ export function mount(root) {
 		},
 		{ signal },
 	);
-	if (host.state === 'error')
+	if (host.state === 'error' || typeof host.refresh !== 'function')
 		status.textContent = status.dataset.unavailableMessage;
 	repair.addEventListener(
 		'click',
 		() => {
+			if (typeof host.refresh !== 'function') {
+				status.textContent = status.dataset.unavailableMessage;
+				return;
+			}
 			host.removeAttribute('next-ref');
 			if (host.refresh())
 				status.textContent = status.dataset.repairedMessage;
