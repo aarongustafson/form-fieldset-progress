@@ -1383,8 +1383,10 @@ export function mount(root) {
 					Use Next and Back to see the slide direction change. Uncheck
 					the animation option for immediate navigation. The example
 					also uses immediate navigation when the browser does not
-					support View Transitions or requests reduced motion. The
-					code below shows excerpts from the
+					support View Transitions or requests reduced motion. A
+					delayed or unavailable animation script leaves the demo’s
+					local submission feedback working. The code below shows
+					excerpts from the
 					<a href="../examples/forms/transitions.js"
 						>complete animation script</a
 					>
@@ -1445,8 +1447,7 @@ export function mount(root) {
 <mark>&lt;/form-fieldset-progress&gt;</mark>
 
 &lt;script type="module"&gt;
-<mark>
-export function mount(root) {
+<mark>export function mount(root) {
   const host = root.querySelector('#animated');
   const toggle = root.querySelector('#enable-transitions');
   if (!host || !toggle)
@@ -1553,7 +1554,6 @@ export function mount(root) {
     option.hidden = initiallyHidden;
   };
 }</mark>
-<mark>mount(document);</mark>
 &lt;/script&gt;</code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>

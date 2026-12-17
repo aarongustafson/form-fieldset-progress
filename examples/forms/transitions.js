@@ -1,5 +1,3 @@
-import { mount as mountForms } from './behavior.js';
-
 export function mount(root) {
 	const host = root.querySelector('#animated');
 	const toggle = root.querySelector('#enable-transitions');
@@ -10,7 +8,6 @@ export function mount(root) {
 	const document = root.ownerDocument ?? root;
 	const view = document.defaultView;
 	const motion = view.matchMedia('(prefers-reduced-motion: no-preference)');
-	const disposeForms = mountForms(root);
 	const controller = new AbortController();
 	const { signal } = controller;
 	const option = toggle.closest('label');
@@ -105,7 +102,6 @@ export function mount(root) {
 	return () => {
 		cancelTransition();
 		controller.abort();
-		disposeForms();
 		option.hidden = initiallyHidden;
 	};
 }

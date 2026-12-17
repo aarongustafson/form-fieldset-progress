@@ -10,7 +10,7 @@
 	},
 	"live": {
 		"html": "section-transitions.html",
-		"behavior": { "file": "transitions.js", "export": "mount" }
+		"behavior": { "file": "behavior.js", "export": "mountAnimated" }
 	},
 	"sources": [
 		{
@@ -20,8 +20,7 @@
 		},
 		{
 			"file": "transitions.js",
-			"language": "javascript",
-			"include": ["L2-L12", "L14-L107", "L109-L111"]
+			"language": "javascript"
 		}
 	],
 	"storybook": false

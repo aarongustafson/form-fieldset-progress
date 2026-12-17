@@ -180,3 +180,56 @@ for (const mode of ['delayed', 'failed']) {
 		);
 	});
 }
+
+for (const mode of ['delayed', 'failed']) {
+	test(`${mode} animation loading keeps demo submission local`, async ({
+		page,
+	}) => {
+		const submissions = [];
+		const errors = [];
+		page.on('pageerror', (error) => errors.push(error.message));
+		let release;
+		const blocked = new Promise((resolve) => {
+			release = resolve;
+		});
+		await page.route('**/examples/forms/transitions.js', async (route) => {
+			if (mode === 'failed') return route.abort('failed');
+			await blocked;
+			await route.fallback();
+		});
+		await page.route('**/delivery', (route) => {
+			submissions.push(route.request().method());
+			return route.fulfill({
+				contentType: 'text/html',
+				body: '<h1>Unexpected demo submission</h1>',
+			});
+		});
+		const animationRequested = page.waitForRequest(
+			'**/examples/forms/transitions.js',
+		);
+		await page.goto('/demo/', { waitUntil: 'commit' });
+		const host = page.locator('#animated');
+		try {
+			await animationRequested;
+			await expect(host).toHaveJSProperty('state', 'ready');
+			await host
+				.getByLabel('Email', { exact: true })
+				.fill('ada@example.test');
+			await host.locator('[data-fieldset-progress-next]').click();
+			await host.getByLabel('City', { exact: true }).fill('Testville');
+			await host.locator('[data-fieldset-progress-next]').click();
+			await host
+				.getByRole('button', { name: 'Send', exact: true })
+				.click();
+			expect(submissions).toEqual([]);
+			await expect(host.locator('[data-result]')).toHaveText(
+				'Demo complete. No data was sent.',
+			);
+			await expect(page).toHaveURL(/\/demo\/?$/);
+			expect(errors).toEqual([]);
+		} finally {
+			release();
+			await page.waitForLoadState('load');
+		}
+	});
+}

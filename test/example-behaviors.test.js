@@ -136,3 +136,29 @@ it('retains the configuration and entered values when Repair precedes registrati
 	);
 	expect(input.value).toBe('Grace');
 });
+
+it('releases form feedback and prevents late animation setup after disposal', async () => {
+	const root = example();
+	const form = root.querySelector('form');
+	const host = document.createElement('div');
+	host.id = 'animated';
+	host.append(form);
+	const option = document.createElement('label');
+	option.innerHTML = '<input id="enable-transitions" type="checkbox">';
+	root.append(option, host);
+	const { mountAnimated } = await loadBehavior();
+	const dispose = mountAnimated(root);
+	cleanups.push(dispose);
+	const submit = () =>
+		form.dispatchEvent(
+			new Event('submit', { bubbles: true, cancelable: true }),
+		);
+	expect(submit()).toBe(false);
+	expect(form.querySelector('[data-result]').textContent).toBe(
+		'Nothing was sent.',
+	);
+	dispose();
+	expect(submit()).toBe(true);
+	await vi.dynamicImportSettled();
+	expect(option.hidden).toBe(false);
+});

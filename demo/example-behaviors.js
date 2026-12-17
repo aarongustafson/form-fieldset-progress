@@ -184,8 +184,8 @@ const root10 = document
 		':scope > .code-demo-pair > .demo, :scope > .code-demo-pair > tabbed-interface[data-demo-tabs] > .demo',
 	);
 if (root10) {
-	import('../examples/forms/transitions.js')
-		.then(({ mount: mount10 }) => {
+	import('../examples/forms/behavior.js')
+		.then(({ mountAnimated: mount10 }) => {
 			if (root10.isConnected) mount10(root10);
 		})
 		.catch((error) =>

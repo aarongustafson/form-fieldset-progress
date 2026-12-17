@@ -30,3 +30,21 @@ export function mount(root) {
 	}
 	return () => controller.abort();
 }
+
+export function mountAnimated(root) {
+	const disposeForms = mount(root);
+	let disposeAnimations;
+	let disposed = false;
+	import('./transitions.js')
+		.then(({ mount: mountAnimations }) => {
+			if (!disposed) disposeAnimations = mountAnimations(root);
+		})
+		.catch((error) => {
+			console.error('Section animation unavailable:', error);
+		});
+	return () => {
+		disposed = true;
+		disposeAnimations?.();
+		disposeForms();
+	};
+}

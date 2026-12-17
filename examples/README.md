@@ -7,9 +7,9 @@ entry point, and `catalog.json`. Commit the generated files too.
 
 Each example’s JSON file selects its live fragment, explanation, language,
 direction, and displayed source ranges. Displayed HTML comes from the live
-fragment, without unrelated demo feedback. Event, recovery, and animation samples
-select the corresponding module’s code without its demo-only feedback helper.
-Keep those ranges current when changing a source file.
+fragment, without unrelated demo feedback. Event and recovery samples omit their
+demo-only feedback helper; the animation sample uses its standalone module.
+Keep source ranges current when changing a source file.
 
 The index includes the published `form-fieldset-progress.css` through its explicit
 public-file declaration. Edit that runtime stylesheet at the package root;
@@ -19,10 +19,16 @@ don’t maintain another authored copy here. Component-example styles belong in
 
 ## Behavior and separate documents
 
-Behavior modules export `mount(root)` and return cleanup functions. Keep queries
+Behavior modules return cleanup functions from the function named by
+`live.behavior.export`, usually `mount(root)`. Keep queries
 and listeners inside that example. The shared-label page is the deliberate
 exception: its configuration and refresh controls address both forms in that
 document.
+
+The animation example selects `mountAnimated(root)` from
+[forms/behavior.js](forms/behavior.js). It attaches form feedback before loading
+the optional animation module. Cleanup releases both behaviors and prevents
+late animation setup after disposal.
 
 Fourteen of the 20 examples are eligible for inline adapters. The others remain
 explicitly excluded:
