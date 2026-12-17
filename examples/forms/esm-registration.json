@@ -21,7 +21,7 @@
 		{
 			"file": "register-esm.html",
 			"language": "html",
-			"registration": true
+			"highlight": ["L1-L10"]
 		}
 	],
 	"storybook": false

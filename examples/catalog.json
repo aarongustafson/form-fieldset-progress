@@ -509,7 +509,7 @@
 					"file": "register-esm.html",
 					"language": "html",
 					"code": "<script type=\"module\">\n  import { FormFieldsetProgressElement } from 'https://esm.sh/@aarongustafson/form-fieldset-progress@1.2.0/form-fieldset-progress.js?bundle&target=es2022';\n\n  if (!customElements.get('form-fieldset-progress')) {\n    customElements.define(\n      'form-fieldset-progress',\n      FormFieldsetProgressElement,\n    );\n  }\n</script>",
-					"marked": "&lt;script type=&quot;module&quot;&gt;\n  import { FormFieldsetProgressElement } from 'https://esm.sh/@aarongustafson/form-fieldset-progress@1.2.0/form-fieldset-progress.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('form-fieldset-progress')) {\n    customElements.define(\n      'form-fieldset-progress',\n      FormFieldsetProgressElement,\n    );\n  }\n&lt;/script&gt;"
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;</mark>\n<mark>  import { FormFieldsetProgressElement } from 'https://esm.sh/@aarongustafson/form-fieldset-progress@1.2.0/form-fieldset-progress.js?bundle&amp;target=es2022';</mark>\n\n<mark>  if (!customElements.get('form-fieldset-progress')) {</mark>\n<mark>    customElements.define(</mark>\n<mark>      'form-fieldset-progress',</mark>\n<mark>      FormFieldsetProgressElement,</mark>\n<mark>    );</mark>\n<mark>  }</mark>\n<mark>&lt;/script&gt;</mark>"
 				}
 			],
 			"storybook": false,

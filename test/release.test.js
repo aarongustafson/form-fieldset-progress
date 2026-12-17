@@ -70,10 +70,16 @@ describe('template release automation', () => {
 			type: 'module',
 		};
 		const demo = [
-			'https://esm.sh/@aarongustafson/form-fieldset-progress@0.0.1/form-fieldset-progress.js?bundle&target=es2022',
-			'https://esm.sh/@aarongustafson/form-fieldset-progress@0.1.0/form-fieldset-progress.css',
+			'<script',
+			'  type="module"',
+			'  src="https://esm.sh/@aarongustafson/form-fieldset-progress@0.0.1/form-fieldset-progress.js?bundle&target=es2022"></script>',
+			'<link',
+			'  rel="stylesheet"',
+			'  href="https://esm.sh/@aarongustafson/form-fieldset-progress@0.1.0/form-fieldset-progress.css"',
+			'>',
+			'<!--',
 			'https://esm.sh/@aarongustafson/other-component@0.0.1/define.js',
-			'Keep this authored content.',
+			'Keep this authored content. -->',
 		].join('\n');
 		const root = createFixture(pkg, demo);
 		const generated = readFileSync(join(root, 'demo/esm.html'), 'utf8');

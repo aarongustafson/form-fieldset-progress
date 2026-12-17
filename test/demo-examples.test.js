@@ -18,6 +18,29 @@ function readPage(name) {
 }
 
 describe('authored demo destinations', () => {
+	it('highlights the CDN registration in the catalog and generated demo', () => {
+		const catalog = JSON.parse(
+			readFileSync('examples/catalog.json', 'utf8'),
+		);
+		const source = catalog.examples
+			.find(({ id }) => id === 'esm-registration')
+			.sources.find(({ file }) => file === 'register-esm.html');
+		expect(source.marked).toMatch(/^<mark>[\s\S]*<\/mark>$/);
+		const page = readPage('esm.html');
+		const registration = Array.from(
+			page.querySelectorAll('#esm-registration pre code'),
+		).find((code) => code.textContent.includes('https://esm.sh/'));
+		expect(registration.textContent).toContain(source.code);
+		const importLine = source.code
+			.split('\n')
+			.find((line) => line.includes('import {'));
+		expect(
+			Array.from(registration.querySelectorAll('mark')).some((mark) =>
+				mark.textContent.includes(importLine),
+			),
+		).toBe(true);
+	});
+
 	it('catalogs every authored page and preserves the public native fallback and runtime styles', () => {
 		const catalog = JSON.parse(
 			readFileSync('examples/catalog.json', 'utf8'),
