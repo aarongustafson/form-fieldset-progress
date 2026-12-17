@@ -174,6 +174,7 @@ describe('template release automation', () => {
 			'demo/no-script.html',
 			'demo/styles.css',
 			'demo/example-behaviors.js',
+			'examples/assets/transitions.js',
 		])
 			expect(git('show', `HEAD:${file}`)).not.toBe('');
 		expect(git('status', '--porcelain')).toBe('');

@@ -41,7 +41,7 @@
 		"./examples/forms/behavior.js": "./examples/forms/behavior.js",
 		"./examples/forms/events.js": "./examples/forms/events.js",
 		"./examples/forms/recovery.js": "./examples/forms/recovery.js",
-		"./examples/forms/transitions.js": "./examples/forms/transitions.js",
+		"./examples/assets/transitions.js": "./examples/assets/transitions.js",
 		"./examples/forms/shared-labels.js": "./examples/forms/shared-labels.js"
 	},
 	"files": [
@@ -58,7 +58,7 @@
 		"examples/forms/behavior.js",
 		"examples/forms/events.js",
 		"examples/forms/recovery.js",
-		"examples/forms/transitions.js",
+		"examples/assets/transitions.js",
 		"examples/forms/shared-labels.js"
 	],
 	"engines": {

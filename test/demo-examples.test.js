@@ -1,6 +1,15 @@
-import { readFileSync } from 'node:fs';
+import {
+	copyFileSync,
+	cpSync,
+	mkdtempSync,
+	readFileSync,
+	rmSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { Window } from 'happy-dom';
 import { describe, expect, it } from 'vitest';
+import { buildPages } from '../scripts/build-pages.js';
 
 function readPage(name) {
 	const window = new Window({
@@ -18,6 +27,46 @@ function readPage(name) {
 }
 
 describe('authored demo destinations', () => {
+	it('stages the indirectly imported animation module with its original bytes', async () => {
+		const fixture = mkdtempSync(join(tmpdir(), 'fieldset-pages-'));
+		try {
+			for (const file of [
+				'package.json',
+				'README.md',
+				'LICENSE',
+				'index.js',
+				'define.js',
+				'form-fieldset-progress.js',
+				'form-fieldset-progress.css',
+				'custom-elements.json',
+			])
+				copyFileSync(file, join(fixture, file));
+			for (const directory of ['demo', 'examples'])
+				cpSync(directory, join(fixture, directory), {
+					recursive: true,
+				});
+			const site = await buildPages({ cwd: fixture });
+			expect(
+				readFileSync(
+					join(site, 'examples/assets/transitions.js'),
+					'utf8',
+				),
+			).toBe(readFileSync('examples/forms/transitions.js', 'utf8'));
+		} finally {
+			rmSync(fixture, { recursive: true, force: true });
+		}
+	});
+
+	it('shows explicit animation initialization in the displayed integration', () => {
+		const code = readPage('index.html').querySelector(
+			'#section-transitions pre code',
+		);
+		expect(code.textContent).toMatch(
+			/import\s*\{\s*mount\s*\}\s*from\s*['"][^'"]*transitions\.js['"]/,
+		);
+		expect(code.textContent).toContain('mount(document);');
+	});
+
 	it('highlights the CDN registration in the catalog and generated demo', () => {
 		const catalog = JSON.parse(
 			readFileSync('examples/catalog.json', 'utf8'),

@@ -23,7 +23,7 @@ test('optional animation loading does not delay form enhancement or setup feedba
 	const blocked = new Promise((resolve) => {
 		release = resolve;
 	});
-	await page.route('**/examples/forms/transitions.js', async (route) => {
+	await page.route('**/examples/assets/transitions.js', async (route) => {
 		await blocked;
 		await route.continue();
 	});
@@ -192,7 +192,7 @@ for (const mode of ['delayed', 'failed']) {
 		const blocked = new Promise((resolve) => {
 			release = resolve;
 		});
-		await page.route('**/examples/forms/transitions.js', async (route) => {
+		await page.route('**/examples/assets/transitions.js', async (route) => {
 			if (mode === 'failed') return route.abort('failed');
 			await blocked;
 			await route.fallback();
@@ -205,7 +205,7 @@ for (const mode of ['delayed', 'failed']) {
 			});
 		});
 		const animationRequested = page.waitForRequest(
-			'**/examples/forms/transitions.js',
+			'**/examples/assets/transitions.js',
 		);
 		await page.goto('/demo/', { waitUntil: 'commit' });
 		const host = page.locator('#animated');

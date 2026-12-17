@@ -8,7 +8,7 @@ entry point, and `catalog.json`. Commit the generated files too.
 Each example’s JSON file selects its live fragment, explanation, language,
 direction, and displayed source ranges. Displayed HTML comes from the live
 fragment, without unrelated demo feedback. Event and recovery samples omit their
-demo-only feedback helper; the animation sample uses its standalone module.
+demo-only feedback helper; the animation sample imports its standalone module.
 Keep source ranges current when changing a source file.
 
 The index includes the published `form-fieldset-progress.css` through its explicit
@@ -29,6 +29,10 @@ The animation example selects `mountAnimated(root)` from
 [forms/behavior.js](forms/behavior.js). It attaches form feedback before loading
 the optional animation module. Cleanup releases both behaviors and prevents
 late animation setup after disposal.
+The index’s `assets` entry copies the authored `forms/transitions.js` to
+`examples/assets/transitions.js` without changing its bytes. Keep that compiled
+module in the package files and exports: it is an indirect dependency of the
+feedback module as well as a public demo link. Do not edit the generated copy.
 
 Fourteen of the 20 examples are eligible for inline adapters. The others remain
 explicitly excluded:

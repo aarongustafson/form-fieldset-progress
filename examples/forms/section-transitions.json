@@ -19,8 +19,9 @@
 			"include": ["L1-L37", "L43-L44"]
 		},
 		{
-			"file": "transitions.js",
-			"language": "javascript"
+			"file": "animation-setup.html",
+			"language": "html",
+			"highlight": ["L1-L4"]
 		}
 	],
 	"storybook": false

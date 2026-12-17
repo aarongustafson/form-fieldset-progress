@@ -35,7 +35,7 @@ export function mountAnimated(root) {
 	const disposeForms = mount(root);
 	let disposeAnimations;
 	let disposed = false;
-	import('./transitions.js')
+	import('../assets/transitions.js')
 		.then(({ mount: mountAnimations }) => {
 			if (!disposed) disposeAnimations = mountAnimations(root);
 		})
