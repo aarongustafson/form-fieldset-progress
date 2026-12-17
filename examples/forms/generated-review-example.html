@@ -1,0 +1,51 @@
+<form-fieldset-progress
+	id="generated-review"
+	review-panel=""
+	review-label="Check your answers"
+>
+	<form action="/delivery" method="post">
+		<fieldset>
+			<legend>Contact</legend>
+			<label
+				>Name <input name="name" autocomplete="name" required=""
+			/></label>
+		</fieldset>
+		<fieldset>
+			<legend>Delivery</legend>
+			<label for="review-country">Country</label>
+			<select id="review-country" name="country">
+				<option value="uk">United Kingdom</option>
+				<option value="ca">Canada</option>
+			</select>
+			<fieldset class="radio-group">
+				<legend>Updates</legend>
+				<label
+					><input
+						type="checkbox"
+						name="updates"
+						value="email"
+						checked=""
+					/>
+					Email</label
+				>
+				<label
+					><input type="checkbox" name="updates" value="sms" />
+					SMS</label
+				>
+			</fieldset>
+			<label
+				>Notes
+				<textarea name="notes"></textarea>
+			</label>
+			<label
+				>Attachments <input type="file" name="files" multiple=""
+			/></label>
+		</fieldset>
+		<button type="submit">Send</button>
+		<p
+			role="status"
+			data-result=""
+			data-success="Demo complete. No data was sent."
+		></p>
+	</form>
+</form-fieldset-progress>

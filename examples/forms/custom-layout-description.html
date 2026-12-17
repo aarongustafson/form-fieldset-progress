@@ -1,0 +1,22 @@
+<p>
+	The <code>*-ref</code> attributes identify existing elements by ID instead
+	of generating them. This example places progress above the form and buttons
+	below it. <code>previous-ref</code> identifies Back,
+	<code>next-ref</code> identifies Next, and <code>progress-ref</code> and
+	<code>progress-label-ref</code>
+	identify progress and its label.
+</p>
+<p>
+	Each button outside the form uses
+	<code>form="english-application"</code> to associate it with that form. The
+	component updates these controls’ labels and visibility just as it does for
+	generated controls. Keep navigation, progress, and its label outside the
+	step fieldsets, and don’t associate them with another form.
+</p>
+<p>
+	Author enhancement-only controls with <code>hidden</code>. The component
+	reveals each control when it is useful after setup succeeds, and restores
+	its authored visibility on disconnect or setup failure. Leave Submit visible
+	so the form works without JavaScript. Hide controls themselves, not an
+	ancestor that also contains the native form.
+</p>

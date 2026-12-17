@@ -18,6 +18,43 @@ function readPage(name) {
 }
 
 describe('authored demo destinations', () => {
+	it('catalogs every authored page and preserves the public native fallback and runtime styles', () => {
+		const catalog = JSON.parse(
+			readFileSync('examples/catalog.json', 'utf8'),
+		);
+		expect(catalog.styles).toContain(
+			readFileSync('form-fieldset-progress.css', 'utf8').trim(),
+		);
+		expect(
+			catalog.examples.find(({ id }) => id === 'native-fallback'),
+		).toMatchObject({
+			documentPath: 'no-script.html',
+			storybook: false,
+		});
+		for (const name of ['index.html', 'esm.html', 'shared-labels.html']) {
+			for (const pair of readPage(name).querySelectorAll(
+				'.code-demo-pair',
+			)) {
+				const id = pair.closest('.demo-example, .demo-section').id;
+				expect(
+					catalog.examples.some((example) => example.id === id),
+					id,
+				).toBe(true);
+			}
+		}
+		for (const id of [
+			'shared-defaults',
+			'instance-override',
+			'refresh-wording',
+			'section-transitions',
+		])
+			expect(
+				catalog.examples.find((example) => example.id === id)
+					?.storybook,
+				id,
+			).toBe(false);
+	});
+
 	it.each(['index.html', 'esm.html'])(
 		'%s gives each code/live example its own named destination',
 		(name) => {

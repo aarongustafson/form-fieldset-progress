@@ -1,0 +1,19 @@
+{
+	"id": "destination-button-labels",
+	"title": "Include section names in the buttons",
+	"description": "destination-button-labels-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Customize the labels code 4", "live": "Live example" },
+	"live": {
+		"html": "destination-button-labels.html",
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "destination-button-labels.html",
+			"language": "html",
+			"include": ["L1-L19", "L25-L26"]
+		}
+	]
+}

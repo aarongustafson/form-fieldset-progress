@@ -1,0 +1,31 @@
+{
+	"id": "native-fallback",
+	"title": "See the form without JavaScript",
+	"description": "native-fallback-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "See the form without JavaScript code 16",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "native-fallback.html",
+		"context": "document",
+		"output": "demo/no-script.html",
+		"registration": "register-native.html",
+		"styles": ["native.css"]
+	},
+	"sources": [
+		{
+			"file": "native-fallback.html",
+			"language": "html",
+			"include": ["L3-L24"]
+		}
+	],
+	"frame": {
+		"title": "Form without JavaScript",
+		"openLabel": "Open the native form without JavaScript",
+		"height": 400
+	},
+	"storybook": false
+}

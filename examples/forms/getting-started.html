@@ -1,0 +1,58 @@
+<form-fieldset-progress id="basic">
+	<form action="/apply" method="post">
+		<fieldset>
+			<legend>Contact details</legend>
+			<label for="applicant-name">Your name</label>
+			<input
+				id="applicant-name"
+				name="name"
+				autocomplete="name"
+				required=""
+			/>
+			<label for="applicant-email">Email</label>
+			<input
+				id="applicant-email"
+				name="email"
+				type="email"
+				autocomplete="email"
+				required=""
+			/>
+		</fieldset>
+		<fieldset>
+			<legend>Delivery address</legend>
+			<label for="delivery-city">City</label>
+			<input
+				id="delivery-city"
+				name="city"
+				autocomplete="address-level2"
+				required=""
+			/>
+			<fieldset class="radio-group">
+				<legend>Delivery preference</legend>
+				<label
+					><input
+						name="delivery"
+						type="radio"
+						value="standard"
+						checked=""
+					/>
+					Standard</label
+				>
+				<label
+					><input name="delivery" type="radio" value="express" />
+					Express</label
+				>
+			</fieldset>
+			<label for="delivery-notes">Delivery notes (optional)</label>
+			<textarea id="delivery-notes" name="notes"></textarea>
+		</fieldset>
+		<button type="submit" name="action" value="apply">
+			Send application
+		</button>
+		<p
+			role="status"
+			data-result=""
+			data-success="Demo complete. No data was sent."
+		></p>
+	</form>
+</form-fieldset-progress>

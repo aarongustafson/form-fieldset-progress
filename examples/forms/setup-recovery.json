@@ -1,0 +1,27 @@
+{
+	"id": "setup-recovery",
+	"title": "Refresh after repairing configuration",
+	"description": "setup-recovery-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Refresh after repairing configuration code",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "setup-recovery.html",
+		"behavior": { "file": "recovery.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "setup-recovery.html",
+			"language": "html",
+			"include": ["L1-L11", "L17-L25"]
+		},
+		{
+			"file": "recovery.js",
+			"language": "javascript",
+			"include": ["L2-L15", "L17-L38", "L40-L41"]
+		}
+	]
+}

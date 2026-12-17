@@ -1,0 +1,29 @@
+<form-fieldset-progress id="events">
+	<form action="/example" method="post">
+		<fieldset id="event-contact">
+			<legend>Contact</legend>
+			<label for="event-name">Name</label>
+			<input
+				id="event-name"
+				name="name"
+				autocomplete="name"
+				required=""
+			/>
+		</fieldset>
+		<fieldset id="event-notes">
+			<legend>Delivery notes</legend>
+			<label
+				>Notes
+				<textarea name="notes"></textarea>
+			</label>
+		</fieldset>
+		<button type="submit">Send</button>
+		<p
+			role="status"
+			data-result=""
+			data-success="Demo complete. No data was sent."
+		></p>
+	</form>
+</form-fieldset-progress>
+<h3>Latest change event</h3>
+<pre id="section-event">No section change yet.</pre>

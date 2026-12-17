@@ -1,0 +1,21 @@
+<form-fieldset-progress id="single">
+	<form action="/subscribe" method="post">
+		<fieldset>
+			<legend>Newsletter</legend>
+			<label for="newsletter-email">Email</label>
+			<input
+				id="newsletter-email"
+				name="email"
+				type="email"
+				autocomplete="email"
+				required=""
+			/>
+		</fieldset>
+		<button type="submit">Subscribe</button>
+		<p
+			role="status"
+			data-result=""
+			data-success="Demo complete. No data was sent."
+		></p>
+	</form>
+</form-fieldset-progress>

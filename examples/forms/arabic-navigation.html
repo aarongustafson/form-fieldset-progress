@@ -1,0 +1,34 @@
+<form-fieldset-progress
+	id="rtl"
+	previous-label="العودة إلى {legend}"
+	next-label="المتابعة إلى {legend}"
+	progress-label="الخطوة {current} من {total}: {legend}"
+	dir="rtl"
+>
+	<form action="/application" method="post">
+		<fieldset>
+			<legend>بيانات الاتصال</legend>
+			<label>الاسم <input name="name" /></label>
+		</fieldset>
+		<fieldset>
+			<legend>تفاصيل الطلب وتفضيلات التسليم والملاحظات الإضافية</legend>
+			<label
+				>تفاصيل الطلب
+				<textarea name="details"></textarea>
+			</label>
+		</fieldset>
+		<fieldset>
+			<legend>ملاحظات إضافية</legend>
+			<label
+				>الملاحظات
+				<textarea name="notes"></textarea>
+			</label>
+		</fieldset>
+		<button type="submit">إرسال</button>
+		<p
+			role="status"
+			data-result=""
+			data-success="اكتمل المثال. لم يتم إرسال أي بيانات."
+		></p>
+	</form>
+</form-fieldset-progress>

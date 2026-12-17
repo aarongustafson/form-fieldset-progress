@@ -16,14 +16,14 @@ test('component-only demo checks never request the optional code CDN', async ({
 	expect(requests).toEqual([]);
 });
 
-test('optional animation loading does not delay form enhancement', async ({
+test('optional animation loading does not delay form enhancement or setup feedback', async ({
 	page,
 }) => {
 	let release;
 	const blocked = new Promise((resolve) => {
 		release = resolve;
 	});
-	await page.route('**/demo/transitions.js', async (route) => {
+	await page.route('**/examples/forms/transitions.js', async (route) => {
 		await blocked;
 		await route.continue();
 	});
@@ -40,6 +40,9 @@ test('optional animation loading does not delay form enhancement', async ({
 		await expect(
 			page.locator('#basic [data-fieldset-progress-next]'),
 		).toBeVisible();
+		await expect(page.locator('#setup-error')).toContainText(
+			'Enhancement unavailable',
+		);
 	} finally {
 		release();
 		await page.waitForLoadState('load');

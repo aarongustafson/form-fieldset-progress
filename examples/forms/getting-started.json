@@ -1,0 +1,22 @@
+{
+	"id": "getting-started",
+	"title": "Start with a form and fieldsets",
+	"description": "getting-started-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Start with a form and fieldsets code 1",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "getting-started.html",
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "getting-started.html",
+			"language": "html",
+			"include": ["L1-L51", "L57-L58"]
+		}
+	]
+}

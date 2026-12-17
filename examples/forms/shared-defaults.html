@@ -1,0 +1,38 @@
+<script type="application/json" data-form-fieldset-progress-config="">
+	{
+		"previous-label": "Back to {legend}",
+		"next-label": "Continue to {legend}",
+		"review-label": "Check your application",
+		"review-empty-label": "Not answered",
+		"review-checked-label": "Yes",
+		"review-unchecked-label": "No"
+	}
+</script>
+<form-fieldset-progress id="shared-application" review-panel="">
+	<form action="./shared-labels.html" method="get">
+		<fieldset>
+			<legend>Contact</legend>
+			<label
+				>Name <input name="name" autocomplete="name" required=""
+			/></label>
+		</fieldset>
+		<fieldset>
+			<legend>Preferences</legend>
+			<label
+				>Notes
+				<textarea name="notes"></textarea>
+			</label>
+			<label
+				><input name="updates" type="checkbox" checked="" /> Email
+				updates</label
+			>
+			<label><input name="post" type="checkbox" /> Postal updates</label>
+		</fieldset>
+		<button type="submit">Send application</button>
+		<p
+			role="status"
+			data-result=""
+			data-success="Application checked. No form data was sent."
+		></p>
+	</form>
+</form-fieldset-progress>

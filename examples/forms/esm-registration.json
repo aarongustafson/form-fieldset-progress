@@ -1,0 +1,28 @@
+{
+	"id": "esm-registration",
+	"title": "Load the component from esm.sh",
+	"description": "esm-registration-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Load the component from esm.sh code 1",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "esm-registration.html",
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "esm-registration.html",
+			"language": "html",
+			"include": ["L1-L17", "L25-L26"]
+		},
+		{
+			"file": "register-esm.html",
+			"language": "html",
+			"registration": true
+		}
+	],
+	"storybook": false
+}

@@ -1,0 +1,27 @@
+<form-fieldset-progress
+	id="short-labels"
+	previous-label="Previous"
+	next-label="Continue"
+	progress-label="Section {current} of {total}: {legend}"
+>
+	<form action="/example" method="post">
+		<fieldset>
+			<legend>Contact</legend>
+			<label for="short-name">Name</label>
+			<input id="short-name" name="name" autocomplete="name" />
+		</fieldset>
+		<fieldset>
+			<legend>Delivery notes</legend>
+			<label
+				>Notes
+				<textarea name="notes"></textarea>
+			</label>
+		</fieldset>
+		<button type="submit">Send</button>
+		<p
+			role="status"
+			data-result=""
+			data-success="Demo complete. No data was sent."
+		></p>
+	</form>
+</form-fieldset-progress>

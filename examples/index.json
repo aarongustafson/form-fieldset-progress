@@ -1,0 +1,78 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/form-fieldset-progress",
+	"component": {
+		"package": "@aarongustafson/form-fieldset-progress",
+		"tagName": "form-fieldset-progress",
+		"registrationExport": "./define.js"
+	},
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"form-fieldset-progress.js",
+		"form-fieldset-progress.css",
+		"custom-elements.json"
+	],
+	"styles": ["../form-fieldset-progress.css", "forms/styles.css"],
+	"pages": [
+		{
+			"output": "demo/index.html",
+			"title": "form-fieldset-progress demos",
+			"eyebrow": "Web component / Examples",
+			"introduction": "index-introduction.html",
+			"registration": "forms/register-local.html",
+			"sections": [
+				{ "example": "forms/getting-started.json" },
+				{ "example": "forms/single-section.json" },
+				{
+					"id": "labels",
+					"title": "Customize the labels",
+					"description": "group-labels.html",
+					"examples": [
+						"forms/short-button-labels.json",
+						"forms/destination-button-labels.json"
+					]
+				},
+				{ "example": "forms/custom-layout.json" },
+				{ "example": "forms/translated-controls.json" },
+				{ "example": "forms/arabic-navigation.json" },
+				{
+					"id": "review-panel",
+					"title": "Add a review screen",
+					"description": "group-review-panel.html",
+					"examples": [
+						"forms/generated-review-example.json",
+						"forms/authored-review-example.json"
+					]
+				},
+				{ "example": "forms/section-events.json" },
+				{ "example": "forms/section-transitions.json" },
+				{ "example": "forms/optional-reset.json" },
+				{ "example": "forms/validation-option.json" },
+				{ "example": "forms/control-colors.json" },
+				{ "example": "forms/setup-recovery.json" },
+				{ "example": "forms/native-fallback.json" }
+			]
+		},
+		{
+			"output": "demo/esm.html",
+			"title": "form-fieldset-progress via esm.sh",
+			"eyebrow": "Web component / esm",
+			"introduction": "esm-introduction.html",
+			"registration": "forms/register-esm.html",
+			"sections": [{ "example": "forms/esm-registration.json" }]
+		},
+		{
+			"output": "demo/shared-labels.html",
+			"title": "Shared form-fieldset-progress labels",
+			"eyebrow": "Web component / Shared labels",
+			"introduction": "shared-labels-introduction.html",
+			"registration": "forms/register-shared.html",
+			"sections": [
+				{ "example": "forms/shared-defaults.json" },
+				{ "example": "forms/instance-override.json" },
+				{ "example": "forms/refresh-wording.json" }
+			]
+		}
+	]
+}
