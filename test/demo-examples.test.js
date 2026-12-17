@@ -27,9 +27,7 @@ describe('authored demo destinations', () => {
 			.sources.find(({ file }) => file === 'register-esm.html');
 		expect(source.marked).toMatch(/^<mark>[\s\S]*<\/mark>$/);
 		const page = readPage('esm.html');
-		const registration = Array.from(
-			page.querySelectorAll('#esm-registration pre code'),
-		).find((code) => code.textContent.includes('https://esm.sh/'));
+		const registration = page.querySelector('#esm-registration pre code');
 		expect(registration.textContent).toContain(source.code);
 		const importLine = source.code
 			.split('\n')
