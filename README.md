@@ -603,6 +603,9 @@ restored markup, and reconnect it. Do not nest controllers for the same form.
 
 ## Development
 
+Follow [the development setup](CONTRIBUTING.md#development-setup) for the
+required Node.js/npm versions and a clean dependency install.
+
 Edit the [authored examples](examples/README.md), then run
 `npm run examples:build`. The demo pages, example stylesheet, behavior entry point,
 and catalog are generated from those sources. `npm run examples:check` reports
@@ -620,7 +623,6 @@ Failed tests retain traces in `test-results/`, uploaded as
 network data, so review their contents before sharing.
 
 ```sh
-npm install
 npm run examples:build
 npm run test:run
 npm run test:types
