@@ -42,7 +42,7 @@ jobs:
                   node-version: '24.x'
 
             - name: Install dependencies
-              run: npm ci
+              run: npm ci --ignore-scripts
 
             - name: Build public demo site
               run: npm run pages:build
