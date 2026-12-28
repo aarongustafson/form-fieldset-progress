@@ -1,0 +1,25 @@
+<form-fieldset-progress id="failure" next-ref="missing">
+	<form action="/example" method="post">
+		<fieldset>
+			<legend>First section</legend>
+			<p>This remains visible when setup fails.</p>
+		</fieldset>
+		<fieldset>
+			<legend>Second section</legend>
+			<p>So does this section.</p>
+		</fieldset>
+		<button type="submit">Send example</button>
+		<p
+			role="status"
+			data-result=""
+			data-success="Demo complete. No data was sent."
+		></p>
+	</form>
+</form-fieldset-progress>
+<p
+	role="status"
+	id="setup-error"
+	data-unavailable-message="Enhancement unavailable. The complete native form remains available."
+	data-repaired-message="Configuration repaired. Section navigation is ready."
+></p>
+<button type="button" id="repair">Repair configuration</button>

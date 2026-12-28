@@ -1,0 +1,23 @@
+{
+	"id": "instance-override",
+	"title": "Change one form’s button",
+	"description": "instance-override-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Instance label override code",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "instance-override.html",
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "instance-override.html",
+			"language": "html",
+			"include": ["L1-L20", "L26-L27"]
+		}
+	],
+	"storybook": false
+}

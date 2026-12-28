@@ -1,34 +1,407 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 	<head>
-		<meta charset="UTF-8" />
+		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Native form fallback</title>
-		<link rel="stylesheet" href="./demo-shell.css" />
-		<link rel="stylesheet" href="./styles.css" />
+		<title>Form without JavaScript</title>
+		<style>
+			form-fieldset-progress {
+				display: block;
+			}
+
+			form-fieldset-progress[hidden],
+			form-fieldset-progress [hidden],
+			[data-fieldset-progress-previous][hidden],
+			[data-fieldset-progress-next][hidden],
+			[data-fieldset-progress-submit][hidden],
+			[data-fieldset-progress-progress][hidden],
+			[data-fieldset-progress-status][hidden] {
+				display: none !important;
+			}
+
+			[data-fieldset-progress-navigation] {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: flex-end;
+				box-sizing: border-box;
+				inline-size: 100%;
+				container-type: inline-size;
+				gap: var(--fieldset-progress-gap, 0.75rem);
+				margin-block-start: 1.5rem;
+			}
+
+			[data-fieldset-progress-status] {
+				flex-basis: 100%;
+			}
+
+			[data-fieldset-progress-navigation]
+				> [data-fieldset-progress-status] {
+				margin: 0;
+			}
+
+			[data-fieldset-progress-controls] {
+				display: grid;
+				grid-template-columns:
+					minmax(4.5rem, 1fr) minmax(0, 2fr)
+					minmax(4.5rem, 1fr);
+				grid-template-areas: 'previous progress next';
+				align-items: center;
+				gap: var(--fieldset-progress-gap, 0.75rem);
+				inline-size: 100%;
+			}
+
+			[data-fieldset-progress-controls][data-fieldset-progress-has-reset] {
+				grid-template-columns:
+					fit-content(35%) minmax(4.5rem, 1fr) minmax(0, 2fr)
+					minmax(4.5rem, 1fr);
+				grid-template-areas: 'reset previous progress next';
+			}
+
+			[data-fieldset-progress-reset-slot] {
+				grid-area: reset;
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--fieldset-progress-gap, 0.75rem);
+				min-inline-size: 0;
+				justify-self: start;
+			}
+
+			[data-fieldset-progress-previous-slot],
+			[data-fieldset-progress-next-slot] {
+				display: flex;
+				flex-direction: column;
+				gap: var(--fieldset-progress-gap, 0.75rem);
+				min-inline-size: 0;
+			}
+
+			[data-fieldset-progress-previous-slot] {
+				grid-area: previous;
+			}
+
+			[data-fieldset-progress-next-slot] {
+				grid-area: next;
+			}
+
+			[data-fieldset-progress-previous-slot] > *,
+			[data-fieldset-progress-next-slot] > *,
+			[data-fieldset-progress-reset-slot] > * {
+				box-sizing: border-box;
+				min-inline-size: 0;
+				max-inline-size: 100%;
+				overflow-wrap: anywhere;
+			}
+
+			[data-fieldset-progress-next-slot]
+				> [data-fieldset-progress-submit] {
+				margin-inline-start: 0;
+			}
+
+			[data-fieldset-progress-controls]
+				> [data-fieldset-progress-progress] {
+				grid-area: progress;
+				justify-self: center;
+				inline-size: 100%;
+			}
+
+			[data-fieldset-progress-progress] {
+				flex: 1 1 5rem;
+				min-inline-size: 0;
+				max-inline-size: var(--fieldset-progress-width, 16rem);
+				accent-color: var(--fieldset-progress-accent, Highlight);
+			}
+
+			[data-fieldset-progress-previous],
+			[data-fieldset-progress-next],
+			[data-fieldset-progress-reset] {
+				font: inherit;
+				padding: 0.625em 0.875em;
+				border: 2px solid ButtonText;
+				border-radius: var(--fieldset-progress-radius, 0.25rem);
+				cursor: pointer;
+			}
+
+			[data-fieldset-progress-previous],
+			[data-fieldset-progress-reset] {
+				color: ButtonText;
+				background: ButtonFace;
+			}
+
+			[data-fieldset-progress-next] {
+				color: var(--fieldset-progress-next-color, ButtonText);
+				background: var(
+					--fieldset-progress-next-background,
+					ButtonFace
+				);
+			}
+
+			[data-fieldset-progress-submit] {
+				margin-inline-start: auto;
+			}
+
+			[data-fieldset-progress-review] {
+				margin-block: 1rem;
+			}
+
+			[data-fieldset-progress-review] > div + div {
+				margin-block-start: 1rem;
+			}
+
+			[data-fieldset-progress-review] dt {
+				font-weight: bold;
+			}
+
+			[data-fieldset-progress-review] dd {
+				margin-inline-start: 0;
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+			}
+
+			[data-fieldset-progress-review] ul {
+				margin-block: 0;
+				padding-inline-start: 1.5rem;
+			}
+
+			@container (max-width: 24rem) {
+				[data-fieldset-progress-controls][data-fieldset-progress-has-reset] {
+					grid-template-columns:
+						minmax(4.5rem, 1fr) minmax(0, 2fr)
+						minmax(4.5rem, 1fr);
+					grid-template-areas:
+						'reset reset reset'
+						'previous progress next';
+				}
+			}
+
+			.native-fallback {
+				color-scheme: light dark;
+				font-family: system-ui, sans-serif;
+				line-height: 1.6;
+				background: Canvas;
+				color: CanvasText;
+				max-inline-size: 90rem;
+				margin: auto;
+				padding: 1rem;
+			}
+
+			.demo fieldset,
+			.native-fallback fieldset {
+				margin: 0;
+				border: 0;
+				padding: 0;
+				min-inline-size: 0;
+			}
+			.demo :not([hidden]) + fieldset,
+			.native-fallback :not([hidden]) + fieldset {
+				margin-block-start: 1.5rem;
+			}
+			.demo legend,
+			.native-fallback legend {
+				padding: 0;
+				margin-block-end: 0.5rem;
+				font-size: 1.25rem;
+				font-weight: bold;
+				line-height: 1.4;
+				max-inline-size: 100%;
+			}
+			.radio-group > legend {
+				font-size: 1rem;
+			}
+			.demo label,
+			.native-fallback label {
+				display: block;
+				margin-block: 1rem 0.375rem;
+			}
+			.demo legend + label,
+			.native-fallback legend + label,
+			.custom-progress > label {
+				margin-block-start: 0;
+			}
+			.radio-group > label {
+				margin-block: 0.375rem;
+			}
+			.paired-controls {
+				--fieldset-progress-accent: #173f63;
+				--fieldset-progress-next-background: #173f63;
+				--fieldset-progress-next-color: #fff;
+			}
+
+			.demo form-fieldset-progress button[type='submit'] {
+				font: inherit;
+				padding: 0.625em 0.875em;
+				border: 2px solid ButtonText;
+				margin-block-start: 0;
+				margin-inline-end: 0;
+			}
+
+			#repair {
+				font: inherit;
+				padding: 0.625em 0.875em;
+				cursor: pointer;
+				background: ButtonFace;
+				color: ButtonText;
+				border: 2px solid ButtonText;
+			}
+			.demo [role='status']:empty {
+				display: none;
+			}
+
+			.authored-navigation {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: flex-end;
+				gap: 0.75rem;
+			}
+
+			.authored-navigation label {
+				flex-basis: 100%;
+			}
+			.authored-navigation progress {
+				flex: 1 1 4rem;
+				min-inline-size: 0;
+			}
+			.custom-progress {
+				margin-block-end: 1.5rem;
+			}
+			.custom-progress progress {
+				inline-size: 100%;
+				max-inline-size: none;
+			}
+			.custom-actions {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: flex-end;
+				align-items: center;
+				gap: 0.75rem;
+				margin-block-start: 1.5rem;
+			}
+			.custom-actions [data-fieldset-progress-submit] {
+				margin-inline-start: 0;
+			}
+			#animation-option[hidden] {
+				display: none;
+			}
+			.transition-pages {
+				min-block-size: 10rem;
+			}
+
+			:root[data-section-transition] {
+				view-transition-name: none;
+				--demo-slide-direction: 1;
+			}
+			:root[data-section-transition='backward'] {
+				--demo-slide-direction: -1;
+			}
+			:root[data-section-transition]::view-transition {
+				pointer-events: none;
+			}
+
+			@media (prefers-reduced-motion: no-preference) {
+				:root[data-section-transition]
+					#animated
+					.transition-pages
+					> fieldset:not([hidden]) {
+					view-transition-name: demo-section;
+				}
+				::view-transition-group(demo-section) {
+					animation-duration: 240ms;
+				}
+				::view-transition-old(demo-section) {
+					animation: demo-section-out 240ms ease both;
+				}
+				::view-transition-new(demo-section) {
+					animation: demo-section-in 240ms ease both;
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				::view-transition-group(demo-section),
+				::view-transition-old(demo-section),
+				::view-transition-new(demo-section) {
+					animation: none;
+				}
+			}
+			@keyframes demo-section-in {
+				from {
+					opacity: 0;
+					transform: translateX(
+						calc(var(--demo-slide-direction) * 1.5rem)
+					);
+				}
+				to {
+					opacity: 1;
+					transform: translateX(0);
+				}
+			}
+			@keyframes demo-section-out {
+				from {
+					opacity: 1;
+					transform: translateX(0);
+				}
+				to {
+					opacity: 0;
+					transform: translateX(
+						calc(var(--demo-slide-direction) * -1.5rem)
+					);
+				}
+			}
+			.demo iframe {
+				border: 0;
+				inline-size: 100%;
+				block-size: 25rem;
+			}
+			.native-fallback dialog[open] {
+				position: static;
+				margin: 0;
+				padding: 0;
+				border: 0;
+				background: Canvas;
+				color: CanvasText;
+			}
+
+			:root {
+				color-scheme: light dark;
+			}
+			body {
+				margin: 0;
+				padding: 0;
+				max-inline-size: none;
+			}
+		</style>
 	</head>
-	<body class="native-fallback">
-		<dialog id="native-form" open aria-label="Native form example">
-			<h1>Native form fallback</h1>
-			<form-fieldset-progress>
-				<form method="dialog">
-					<fieldset>
-						<legend>Contact</legend>
-						<label for="fallback-name">Name</label
-						><input
-							id="fallback-name"
-							name="name"
-							autocomplete="name"
-							required
-						/>
-					</fieldset>
-					<fieldset>
-						<legend>Delivery notes</legend>
-						<label>Notes <textarea name="notes"></textarea></label>
-					</fieldset>
-					<button type="submit">Send</button>
-				</form>
-			</form-fieldset-progress>
-		</dialog>
+	<body>
+		<main>
+			<link rel="stylesheet" href="./demo-shell.css" />
+			<div class="native-fallback">
+				<dialog
+					id="native-form"
+					open=""
+					aria-label="Native form example"
+				>
+					<h1>Native form fallback</h1>
+					<form-fieldset-progress>
+						<form method="dialog">
+							<fieldset>
+								<legend>Contact</legend>
+								<label for="fallback-name">Name</label
+								><input
+									id="fallback-name"
+									name="name"
+									autocomplete="name"
+									required=""
+								/>
+							</fieldset>
+							<fieldset>
+								<legend>Delivery notes</legend>
+								<label
+									>Notes <textarea name="notes"></textarea>
+								</label>
+							</fieldset>
+							<button type="submit">Send</button>
+						</form>
+					</form-fieldset-progress>
+				</dialog>
+			</div>
+		</main>
 	</body>
 </html>

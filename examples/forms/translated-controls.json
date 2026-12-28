@@ -1,0 +1,22 @@
+{
+	"id": "translated-controls",
+	"title": "Translate labels, maintain button icons",
+	"description": "translated-controls-description.html",
+	"lang": "fr",
+	"dir": "ltr",
+	"labels": {
+		"code": "Code des commandes en français",
+		"live": "Exemple interactif"
+	},
+	"live": {
+		"html": "translated-controls.html",
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "translated-controls.html",
+			"language": "html",
+			"include": ["L1-L50", "L56-L57"]
+		}
+	]
+}

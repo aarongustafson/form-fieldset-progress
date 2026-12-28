@@ -1,0 +1,22 @@
+{
+	"id": "arabic-navigation",
+	"title": "Use right-to-left navigation",
+	"description": "arabic-navigation-description.html",
+	"lang": "ar",
+	"dir": "rtl",
+	"labels": {
+		"code": "شيفرة التنقل من اليمين إلى اليسار",
+		"live": "مثال تفاعلي"
+	},
+	"live": {
+		"html": "arabic-navigation.html",
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "arabic-navigation.html",
+			"language": "html",
+			"include": ["L1-L27", "L33-L34"]
+		}
+	]
+}

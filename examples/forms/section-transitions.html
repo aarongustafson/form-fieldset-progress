@@ -1,0 +1,44 @@
+<label id="animation-option" hidden="">
+	<input type="checkbox" id="enable-transitions" checked="" />
+	Animate section changes when motion is allowed
+</label>
+<form-fieldset-progress id="animated">
+	<form action="/delivery" method="post">
+		<div class="transition-pages">
+			<fieldset>
+				<legend>Contact</legend>
+				<label for="animated-email">Email</label>
+				<input
+					id="animated-email"
+					name="email"
+					type="email"
+					autocomplete="email"
+					required=""
+				/>
+			</fieldset>
+			<fieldset>
+				<legend>Delivery</legend>
+				<label for="animated-city">City</label>
+				<input
+					id="animated-city"
+					name="city"
+					autocomplete="address-level2"
+					required=""
+				/>
+			</fieldset>
+			<fieldset>
+				<legend>Delivery notes</legend>
+				<label
+					>Notes
+					<textarea name="notes"></textarea>
+				</label>
+			</fieldset>
+		</div>
+		<button type="submit">Send</button>
+		<p
+			role="status"
+			data-result=""
+			data-success="Demo complete. No data was sent."
+		></p>
+	</form>
+</form-fieldset-progress>

@@ -1,0 +1,27 @@
+<form-fieldset-progress id="skip-validation" no-validation="">
+	<form action="/profile" method="post">
+		<fieldset>
+			<legend>Profile</legend>
+			<label for="profile-name">Name</label
+			><input
+				id="profile-name"
+				name="name"
+				autocomplete="name"
+				required=""
+			/>
+		</fieldset>
+		<fieldset>
+			<legend>Delivery notes</legend>
+			<label
+				>Notes
+				<textarea name="notes"></textarea>
+			</label>
+		</fieldset>
+		<button type="submit">Send profile</button>
+		<p
+			role="status"
+			data-result=""
+			data-success="Demo complete. No data was sent."
+		></p>
+	</form>
+</form-fieldset-progress>

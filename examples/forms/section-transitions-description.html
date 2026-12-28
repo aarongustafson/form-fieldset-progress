@@ -1,0 +1,21 @@
+<p>
+	<code>form-fieldset-progress:beforechange</code> fires after navigation
+	checks, before the section changes. Unlike <code>change</code>, it can be
+	canceled. This example’s script uses that event and the
+	<a
+		href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API"
+		>View Transition API</a
+	>
+	to slide between sections while keeping navigation in place. Animation is
+	supplied by the demo script, not a component attribute.
+</p>
+<p>
+	Use Next and Back to see the slide direction change. Uncheck the animation
+	option for immediate navigation. The example also uses immediate navigation
+	when the browser does not support View Transitions or requests reduced
+	motion. A delayed or unavailable animation script leaves the demo’s local
+	submission feedback working. The code below imports the
+	<a href="../examples/assets/transitions.js">animation module</a> and starts
+	it for this document. The <a href="./styles.css">demo styles</a> control the
+	movement.
+</p>

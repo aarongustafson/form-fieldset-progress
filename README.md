@@ -603,6 +603,12 @@ restored markup, and reconnect it. Do not nest controllers for the same form.
 
 ## Development
 
+Edit the [authored examples](examples/README.md), then run
+`npm run examples:build`. The demo pages, example stylesheet, behavior entry point,
+and catalog are generated from those sources. `npm run examples:check` reports
+stale output without writing files; `npm run pages:build` stages only the declared
+public site under `_site/`.
+
 Browser CI uses the official Playwright image rather than downloading browser
 engines and system packages on each run. Keep its version in
 `.github/workflows/ci.yml` aligned with the locked Playwright packages;
@@ -615,6 +621,7 @@ network data, so review their contents before sharing.
 
 ```sh
 npm install
+npm run examples:build
 npm run test:run
 npm run test:types
 npx playwright install chromium firefox webkit
@@ -631,8 +638,9 @@ alone do not establish conformance.
 ## Publishing
 
 `npm version minor` updates the
-package version, updates and stages the pinned imports in
-[the esm.sh demo](demo/esm.html), and creates the version commit and tag.
+package version, updates the [authored esm.sh registration](examples/forms/register-esm.html),
+rebuilds and stages every generated demo output and the catalog, and creates the
+version commit and tag.
 The `postversion` hook runs `git push --follow-tags`; the pushed version tag
 triggers the publishing workflow. Configure npm trusted publishing for
 `publish.yml` before running a release.

@@ -1,0 +1,72 @@
+<form-fieldset-progress
+	id="english-custom"
+	previous-ref="english-back"
+	next-ref="english-next"
+	progress-ref="english-progress"
+	progress-label-ref="english-status"
+>
+	<div class="custom-progress">
+		<label id="english-status" for="english-progress" hidden=""
+			>Application sections</label
+		>
+		<progress id="english-progress" value="1" max="3" hidden=""></progress>
+	</div>
+	<form id="english-application" action="/volunteer" method="post">
+		<fieldset>
+			<legend>Contact</legend>
+			<label for="volunteer-email">Email</label>
+			<input
+				id="volunteer-email"
+				name="email"
+				type="email"
+				autocomplete="email"
+				required=""
+			/>
+		</fieldset>
+		<fieldset>
+			<legend>Availability</legend>
+			<label for="volunteer-hours">Hours available each week</label>
+			<input
+				id="volunteer-hours"
+				name="hours"
+				type="number"
+				min="1"
+				max="40"
+				required=""
+			/>
+		</fieldset>
+		<fieldset>
+			<legend>Experience</legend>
+			<label
+				>Relevant experience
+				<textarea name="experience"></textarea>
+			</label>
+		</fieldset>
+		<p
+			role="status"
+			data-result=""
+			data-success="Demo complete. No data was sent."
+		></p>
+	</form>
+	<nav class="custom-actions" aria-label="Application sections">
+		<button
+			id="english-back"
+			type="button"
+			form="english-application"
+			hidden=""
+		>
+			Back
+		</button>
+		<button
+			id="english-next"
+			type="button"
+			form="english-application"
+			hidden=""
+		>
+			Next
+		</button>
+		<button type="submit" form="english-application">
+			Send application
+		</button>
+	</nav>
+</form-fieldset-progress>

@@ -1,0 +1,17 @@
+<p>
+	If setup fails, the component restores the native form and emits
+	<code>form-fieldset-progress:error</code>. Correct the configuration, then
+	call <code>refresh()</code> to restart at the first section without clearing
+	entered values. Structure changes also need <code>refresh()</code>; they
+	aren’t observed automatically.
+</p>
+<p>
+	This example has a missing Next reference. Repair configuration removes it
+	and retries setup. If the component hasn’t loaded, Repair leaves the
+	configuration alone and reports that the native form remains available. The
+	<a
+		href="https://github.com/aarongustafson/form-fieldset-progress#accessibility-and-lifecycle"
+		>lifecycle reference</a
+	>
+	explains restoration and editing managed markup.
+</p>

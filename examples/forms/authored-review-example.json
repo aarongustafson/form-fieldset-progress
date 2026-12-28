@@ -1,0 +1,22 @@
+{
+	"id": "authored-review-example",
+	"title": "Supply a read-only review fieldset",
+	"description": "authored-review-example-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Supply a read-only review fieldset code",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "authored-review-example.html",
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "authored-review-example.html",
+			"language": "html",
+			"include": ["L1-L14", "L20-L21"]
+		}
+	]
+}

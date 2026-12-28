@@ -1,0 +1,21 @@
+<form-fieldset-progress id="authored-review" review-ref="answers">
+	<form action="/example" method="post">
+		<fieldset>
+			<legend>Contact</legend>
+			<label
+				>Name <input name="name" autocomplete="name" required=""
+			/></label>
+		</fieldset>
+		<fieldset id="answers" hidden="">
+			<legend>Confirm your details</legend>
+			<p>Check these answers before sending.</p>
+			<dl></dl>
+		</fieldset>
+		<button type="submit">Send</button>
+		<p
+			role="status"
+			data-result=""
+			data-success="Demo complete. No data was sent."
+		></p>
+	</form>
+</form-fieldset-progress>

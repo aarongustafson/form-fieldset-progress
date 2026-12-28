@@ -1,0 +1,21 @@
+{
+	"id": "shared-defaults",
+	"title": "Set the page’s wording once",
+	"description": "shared-defaults-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Shared label defaults code", "live": "Live example" },
+	"live": {
+		"html": "shared-defaults.html",
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "shared-defaults.html",
+			"language": "html",
+			"include": ["L1-L31", "L37-L38"],
+			"highlight": ["L1-L10"]
+		}
+	],
+	"storybook": false
+}

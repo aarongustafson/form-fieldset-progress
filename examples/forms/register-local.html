@@ -1,0 +1,7 @@
+<script type="module">
+	document.addEventListener('form-fieldset-progress:error', (event) => {
+		if (event.target.id !== 'failure')
+			console.error('Form enhancement failed:', event.detail.error);
+	});
+	await import('../define.js');
+</script>

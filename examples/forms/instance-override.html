@@ -1,0 +1,27 @@
+<form-fieldset-progress
+	id="shared-delivery"
+	review-panel=""
+	next-label="Next delivery step"
+>
+	<form action="./shared-labels.html" method="get">
+		<fieldset>
+			<legend>Delivery address</legend>
+			<label
+				>City <input name="city" autocomplete="address-level2"
+			/></label>
+		</fieldset>
+		<fieldset>
+			<legend>Delivery notes</legend>
+			<label
+				>Notes
+				<textarea name="notes"></textarea>
+			</label>
+		</fieldset>
+		<button type="submit">Save delivery details</button>
+		<p
+			role="status"
+			data-result=""
+			data-success="Delivery details checked. No form data was sent."
+		></p>
+	</form>
+</form-fieldset-progress>

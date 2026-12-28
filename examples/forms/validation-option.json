@@ -1,0 +1,22 @@
+{
+	"id": "validation-option",
+	"title": "You can disable per-section validation",
+	"description": "validation-option-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "You can disable per-section validation code 14",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "validation-option.html",
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "validation-option.html",
+			"language": "html",
+			"include": ["L1-L20", "L26-L27"]
+		}
+	]
+}

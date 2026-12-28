@@ -1,0 +1,22 @@
+{
+	"id": "custom-layout",
+	"title": "Place your own navigation controls",
+	"description": "custom-layout-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Place your own navigation controls code",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "custom-layout.html",
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "custom-layout.html",
+			"language": "html",
+			"include": ["L1-L44", "L50-L72"]
+		}
+	]
+}

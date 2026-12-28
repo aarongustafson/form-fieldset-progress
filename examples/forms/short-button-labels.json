@@ -1,0 +1,19 @@
+{
+	"id": "short-button-labels",
+	"title": "Use your application’s wording",
+	"description": "short-button-labels-description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Customize the labels code 3", "live": "Live example" },
+	"live": {
+		"html": "short-button-labels.html",
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "short-button-labels.html",
+			"language": "html",
+			"include": ["L1-L20", "L26-L27"]
+		}
+	]
+}
